@@ -1,0 +1,36 @@
+name: Daily Remote Job Fetch
+
+on:
+  schedule:
+    # Runs daily at 9:00 AM IST (03:30 UTC)
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Fetch and verify 10 new remote jobs
+        run: python fetch_jobs.py
+
+      - name: Commit updated jobs.json
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add jobs.json seen_jobs.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Daily job refresh ($(date -u +'%Y-%m-%d'))"
+          git push
