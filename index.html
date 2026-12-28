@@ -105,6 +105,18 @@
 
       <!-- Action Buttons -->
       <div class="flex flex-wrap items-center gap-2">
+        <!-- Primary: + Add Job Link -->
+        <button
+          id="openAddJobLinkBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 active:scale-[0.99] text-white text-xs font-bold shadow-md shadow-purple-600/20 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Add Job Link
+        </button>
+
         <!-- Fetch Mode Toggle + Primary Load 10 New Jobs -->
         <div class="inline-flex items-center rounded-xl bg-zinc-950 border border-zinc-800 p-0.5">
           <button
@@ -193,74 +205,8 @@
         <button id="pillSavedApplied" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
           Saved / Applied (<span id="countSavedApplied">0</span>)
         </button>
-      </div>
-
-      <!-- Live Search Input -->
-      <div class="relative flex-1 min-w-[240px] max-w-md lg:ml-auto">
-        <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-        </svg>
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="Search company, role, remote scope, or ATS keyword..."
-          class="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
-        />
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 4. STRICT 7-COLUMN EXECUTIVE TABLE                                    -->
-    <!-- ===================================================================== -->
-    <section class="bg-zinc-900/80 rounded-2xl border border-zinc-800 shadow-xl overflow-hidden">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[1260px]">
-          <thead>
-            <tr class="bg-zinc-950/90 border-b border-zinc-800 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-              <th scope="col" class="py-3.5 px-4 w-[15%]">Company Name</th>
-              <th scope="col" class="py-3.5 px-4 w-[21%]">Role Title</th>
-              <th scope="col" class="py-3.5 px-4 w-[11%]">Salary / Range</th>
-              <th scope="col" class="py-3.5 px-4 w-[13%]">Verification Status</th>
-              <th scope="col" class="py-3.5 px-4 w-[15%]">Link &amp; Region Check</th>
-              <th scope="col" class="py-3.5 px-4 w-[11%]">Apply &amp; Direct Links</th>
-              <th scope="col" class="py-3.5 px-4 w-[14%] text-right">Resume &amp; Cover Letter</th>
-            </tr>
-          </thead>
-          <tbody id="jobsTableBody" class="divide-y divide-zinc-800/80 text-sm">
-            <!-- Dynamically rendered -->
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Empty State -->
-      <div id="emptyState" class="hidden py-16 px-6 text-center">
-        <div class="mx-auto w-12 h-12 rounded-full bg-zinc-800 flex items-center justify-center mb-3">
-          <svg class="w-6 h-6 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-          </svg>
-        </div>
-        <h3 class="text-sm font-semibold text-zinc-200">No jobs match this filter</h3>
-        <p class="text-xs text-zinc-500 mt-1">Click <strong>Load 10 New Jobs</strong> to pull from your live GitHub feed or switch back to <strong>All Jobs</strong>.</p>
-      </div>
-    </section>
-
-    <footer class="text-center text-xs text-zinc-500 pb-6">
-      Gurusevak Singh Goraya • Remote IT Job Command Center • Connected to GitHub Pages Live Feed
-    </footer>
-  </main>
-
-  <!-- ======================================================================= -->
-  <!-- MODAL 1: IMPORT DAILY BATCH & LIVE FEED URL                             -->
-  <!-- ======================================================================= -->
-  <div id="importModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-800 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="flex items-start justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-950/60 shrink-0">
-        <div>
-          <h2 class="text-base font-bold text-white">Import Daily Batch &amp; Live Feed Settings</h2>
-          <p class="text-xs text-zinc-400 mt-0.5">Configure your live GitHub Pages JSON feed or paste a manual JSON/CSV batch. Deduplicates automatically.</p>
-        </div>
-        <button id="closeImportModalBtn" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        <button id="pillManualLinks" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
+          Manual Links (<span id="countManualLinks">0</span>)
         </button>
       </div>
 
@@ -337,119 +283,119 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 2: SCAM & JOB CHECKER                                             -->
+  <!-- MODAL 0: ADD JOB BY DIRECT LINK & TAILOR RESUME                         -->
   <!-- ======================================================================= -->
-  <div id="scamCheckerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+  <div id="addJobLinkModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-800 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="flex items-start justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-950/60 shrink-0">
         <div>
-          <h2 class="text-base font-bold text-white">Scam &amp; Job Legitimacy Checker</h2>
-          <p class="text-xs text-zinc-400 mt-0.5">Scan any job posting for WhatsApp/Telegram traps, @gmail recruiters, upfront fees, or phishing URLs.</p>
+          <h2 class="text-base font-bold text-white">Add Job by Direct Link &amp; Tailor Resume</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Paste any direct job URL to auto-detect ATS/scam signals, extract ATS keywords, and generate tailored PDFs.</p>
         </div>
-        <button id="closeScamCheckerBtn" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer">
+        <button id="closeAddJobLinkBtn" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
 
-      <div class="p-6 overflow-y-auto space-y-4 flex-1">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-rose-950/40 border border-rose-800/60 rounded-xl px-4 py-2.5">
-          <span class="text-xs text-rose-200 font-medium">Test the Anti-Scam &amp; Anti-AI-Shell detector immediately:</span>
-          <button id="loadFakeJobBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition cursor-pointer">
-            Load Sample Fake Job
-          </button>
+      <form id="addJobLinkForm" class="p-6 overflow-y-auto space-y-4 flex-1">
+        <!-- Direct Job URL + Auto-Fetch -->
+        <div class="space-y-2">
+          <label for="ajUrl" class="block text-xs font-semibold text-zinc-300">Direct Job URL <span class="text-rose-400">*</span></label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="ajUrl"
+              type="url"
+              required
+              placeholder="https://job-boards.greenhouse.io/company/jobs/123456 or any direct careers URL"
+              class="flex-1 px-3 py-2 text-xs font-mono rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-100 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+            <button
+              id="ajAutoFetchBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-indigo-300 border border-zinc-700 transition cursor-pointer shrink-0"
+            >
+              <svg id="ajAutoFetchIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span id="ajAutoFetchLabel">Auto-Fetch from ATS</span>
+            </button>
+          </div>
+          <!-- Live ATS & Scam Signal Strip -->
+          <div id="ajUrlSignals" class="hidden flex flex-wrap items-center gap-2 text-[11px]"></div>
+          <div id="ajFetchNotice" class="hidden px-3 py-2 rounded-lg text-[11px] font-medium border"></div>
         </div>
 
-        <form id="scamCheckerForm" class="space-y-3.5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label for="scCompany" class="block text-xs font-semibold text-zinc-300 mb-1">Company Name <span class="text-rose-400">*</span></label>
-              <input id="scCompany" type="text" required placeholder="e.g. Microsoft Global IT" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-            <div>
-              <label for="scTitle" class="block text-xs font-semibold text-zinc-300 mb-1">Job Title <span class="text-rose-400">*</span></label>
-              <input id="scTitle" type="text" required placeholder="e.g. Remote M365 Administrator" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label for="scUrl" class="block text-xs font-semibold text-zinc-300 mb-1">Apply / ATS URL <span class="text-rose-400">*</span></label>
-              <input id="scUrl" type="url" required placeholder="https://..." class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-            <div>
-              <label for="scEmail" class="block text-xs font-semibold text-zinc-300 mb-1">Recruiter Email</label>
-              <input id="scEmail" type="text" placeholder="hr@company.com" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-            <div>
-              <label for="scSalary" class="block text-xs font-semibold text-zinc-300 mb-1">Posted Salary</label>
-              <input id="scSalary" type="text" placeholder="e.g. ₹24.0 LPA" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-          </div>
-
+        <!-- Company & Role -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label for="scJd" class="block text-xs font-semibold text-zinc-300 mb-1">Job Description / Recruiter Message <span class="text-rose-400">*</span></label>
-            <textarea id="scJd" rows="4" required placeholder="Paste the full job description or recruiter message..." class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y"></textarea>
+            <label for="ajCompany" class="block text-xs font-semibold text-zinc-300 mb-1">Company Name <span class="text-rose-400">*</span></label>
+            <input id="ajCompany" type="text" required placeholder="e.g. Cloudflare" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-500" />
           </div>
-
-          <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition cursor-pointer">
-            Run Instant Legitimacy Scan
-          </button>
-        </form>
-
-        <div id="scResultPanel" class="hidden space-y-3 pt-3 border-t border-zinc-800"></div>
-
-        <div id="scRiskConfirmBox" class="hidden p-4 rounded-xl bg-rose-950/60 border border-rose-700 space-y-2.5">
-          <div class="text-xs font-bold text-rose-200">High Scam Risk Detected! Are you sure you want to save this flagged job to your dashboard?</div>
-          <div class="flex items-center gap-2">
-            <button id="scForceSaveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">Yes, Save Anyway (Flagged)</button>
-            <button id="scCancelSaveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-zinc-700 text-zinc-200 hover:bg-zinc-700 cursor-pointer">Cancel</button>
+          <div>
+            <label for="ajTitle" class="block text-xs font-semibold text-zinc-300 mb-1">Role Title <span class="text-rose-400">*</span></label>
+            <input id="ajTitle" type="text" required placeholder="e.g. Senior Systems Administrator (M365)" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-500" />
           </div>
         </div>
-      </div>
 
-      <div class="px-6 py-3.5 border-t border-zinc-800 bg-zinc-950/60 flex items-center justify-between shrink-0">
-        <button id="scResetFormBtn" type="button" class="text-xs font-semibold text-zinc-400 hover:text-zinc-200 cursor-pointer">Clear Form</button>
-        <button id="scSaveToDashboardBtn" type="button" disabled class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-sm transition cursor-pointer">
-          Save to Dashboard
-        </button>
-      </div>
+        <!-- Salary & Remote Scope -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="ajSalary" class="block text-xs font-semibold text-zinc-300 mb-1">Salary / Range (Optional)</label>
+            <input id="ajSalary" type="text" placeholder="₹18.0 – ₹28.0 LPA (Est. Band)" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          </div>
+          <div>
+            <label for="ajRemoteScope" class="block text-xs font-semibold text-zinc-300 mb-1">Remote Scope</label>
+            <input id="ajRemoteScope" type="text" value="Remote - India" placeholder="Remote - India" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          </div>
+        </div>
+
+        <!-- Job Description & Live ATS Keywords -->
+        <div class="space-y-2">
+          <label for="ajJd" class="block text-xs font-semibold text-zinc-300">Job Description / Key Requirements (Paste JD to tailor your Resume &amp; Cover Letter)</label>
+          <textarea
+            id="ajJd"
+            rows="5"
+            placeholder="Paste the job description or key responsibilities here. High-weight ATS keywords will be extracted automatically..."
+            class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-zinc-700 bg-zinc-950 text-zinc-200 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-y"
+          ></textarea>
+          <div class="space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Live Detected ATS Keywords</div>
+            <div id="ajLiveKeywords" class="flex flex-wrap gap-1.5">
+              <span class="text-[11px] text-zinc-500 italic">Paste a JD or enter a role title to detect keywords...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Submit Actions -->
+        <div class="pt-3 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+          <button id="ajClearBtn" type="button" class="text-xs font-semibold text-zinc-400 hover:text-zinc-200 cursor-pointer">Clear Form</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="ajAddOnlyBtn"
+              type="submit"
+              data-mode="add"
+              class="px-4 py-2 rounded-lg text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition cursor-pointer"
+            >
+              Add to Dashboard
+            </button>
+            <button
+              id="ajAddAndPdfBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white shadow-md shadow-purple-600/20 transition cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Add &amp; Create Tailored PDFs
+            </button>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 3: JD INSPECTOR & SIDE-BY-SIDE ATS DIFF MODAL                     -->
-  <!-- ======================================================================= -->
-  <div id="jdModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-800 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="flex items-start justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-950/60 shrink-0">
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h2 id="jdModalTitle" class="text-base font-bold text-white">Job Title</h2>
-            <span id="jdModalAtsBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">94% ATS Match</span>
-          </div>
-          <p id="jdModalSubtitle" class="text-xs text-zinc-400 mt-0.5">Company • Remote • Salary</p>
-        </div>
-        <button id="closeJdModalBtn" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-        </button>
-      </div>
-
-      <div class="px-6 pt-3 border-b border-zinc-800 bg-zinc-900 flex items-center gap-5 shrink-0">
-        <button type="button" id="tabBtnJd" class="pb-2.5 text-xs font-bold border-b-2 border-indigo-500 text-indigo-400 cursor-pointer">Job Description &amp; ATS Keywords</button>
-        <button type="button" id="tabBtnChanges" class="pb-2.5 text-xs font-bold border-b-2 border-transparent text-zinc-400 hover:text-zinc-200 cursor-pointer">Side-by-Side ATS Diff &amp; Downloads</button>
-      </div>
-
-      <div class="p-6 overflow-y-auto space-y-5 flex-1">
-        <!-- Tab 1: JD & Keywords -->
-        <div id="tabPanelJd" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Extracted High-Weight ATS Keywords</label>
-            <div id="jdKeywordsList" class="flex flex-wrap gap-1.5"></div>
-          </div>
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="jdEditorTextarea" class="block text-xs font-bold uppercase tracking-wider text-zinc-400">Job Description Summary (Editable)</label>
-              <button id="saveJdEditBtn" type="button" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer">Save JD &amp; Refresh Keywords</button>
+  <!-- MODAL 1: IMPORT DAILY BATCH & LIVE FEED URL                             -->
             </div>
             <textarea id="jdEditorTextarea" rows="7" class="w-full px-3.5 py-2.5 text-sm text-zinc-200 rounded-xl border border-zinc-700 bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
           </div>
@@ -459,12 +405,12 @@
         <div id="tabPanelChanges" class="hidden space-y-4">
           <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-800/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">ATS Keyword Match Improvement</div>
-              <div id="diffScoreComparison" class="text-sm font-bold text-emerald-100 mt-0.5">Base Resume → Tailored Resume</div>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button id="manualDlResumeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-zinc-900 border border-emerald-700 text-emerald-300 hover:bg-emerald-900/40 transition cursor-pointer">Download Resume PDF</button>
-              <button id="manualDlCoverBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-zinc-900 border border-emerald-700 text-emerald-300 hover:bg-emerald-900/40 transition cursor-pointer">Download Cover Letter PDF</button>
+            <p class="text-[11px] text-zinc-500">Default: <code class="text-zinc-300">https://gurusevakgoraya.github.io/remote-job-feed/jobs.json</code></p>
+            <div class="pt-2 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] text-zinc-400">Need to flush old cached feed jobs after updating <code class="text-zinc-300">fetch_jobs.py</code>?</span>
+              <button id="clearCachedFeedBtn" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-rose-950/70 hover:bg-rose-900/70 text-rose-200 border border-rose-800 transition cursor-pointer">
+                Clear Cached Feed Jobs (Keep Manual &amp; Saved)
+              </button>
             </div>
           </div>
 
@@ -487,16 +433,16 @@
           </div>
 
           <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Key Bullet &amp; Skill Transformations</h3>
-            <ul id="diffChangesList" class="list-disc pl-5 space-y-1 text-xs text-zinc-300"></ul>
-          </div>
+      <div class="px-6 py-3.5 border-t border-zinc-800 bg-zinc-950/60 flex items-center justify-between shrink-0">
+        <button id="scResetFormBtn" type="button" class="text-xs font-semibold text-zinc-400 hover:text-zinc-200 cursor-pointer">Clear Form</button>
+        <div class="flex items-center gap-2">
+          <button id="scSendToAddLinkBtn" type="button" disabled class="px-3.5 py-2 rounded-lg text-xs font-bold bg-purple-600 hover:bg-purple-500 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-sm transition cursor-pointer">
+            Send to Add Job Link
+          </button>
+          <button id="scSaveToDashboardBtn" type="button" disabled class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-sm transition cursor-pointer">
+            Save to Dashboard
+          </button>
         </div>
-      </div>
-
-      <div class="px-6 py-3.5 border-t border-zinc-800 bg-zinc-950/60 flex items-center justify-end gap-2 shrink-0">
-        <button id="downloadFromModalBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition cursor-pointer">
-          Download Tailored PDFs (Resume + Cover Letter)
-        </button>
       </div>
     </div>
   </div>
@@ -952,7 +898,7 @@ OUTPUT FORMAT: Return ONLY a valid JSON array matching this schema:
       let jobs = safeReadStorage(STORAGE_KEYS.JOBS, []);
 
       let expandedRowIds = new Set();
-      let activePillFilter = 'all'; // 'all' | 'today' | 'saved'
+      let activePillFilter = 'all'; // 'all' | 'today' | 'saved' | 'manual'
       let searchQuery = '';
       let activeModalJobId = null;
       let lastScamCheckDraft = null;
@@ -1062,6 +1008,7 @@ OUTPUT FORMAT: Return ONLY a valid JSON array matching this schema:
           jdSummary: cleanJd || `Remote ${title} role at ${company}.`,
           status: savedUser.status || raw.status || 'New',
           personalNotes: typeof savedUser.personalNotes === 'string' ? savedUser.personalNotes : (raw.personalNotes || ''),
+          isManual: Boolean(raw.isManual),
           isNewBatch: Boolean(isFreshlyAdded),
           createdAt: raw.createdAt || Date.now()
         };
@@ -1573,10 +1520,12 @@ OUTPUT FORMAT: Return ONLY a valid JSON array matching this schema:
         const todayIso = getTodayIstIso();
         const todayCount = jobs.filter((j) => j.isNewBatch || j.dateAdded === todayIso).length;
         const savedCount = jobs.filter((j) => j.status === 'Reviewed' || j.status === 'Applied' || (j.personalNotes && j.personalNotes.trim().length > 0)).length;
+        const manualCount = jobs.filter((j) => j.isManual).length;
 
         document.getElementById('countAllJobs').textContent = jobs.length;
         document.getElementById('countTodaysBatch').textContent = todayCount;
         document.getElementById('countSavedApplied').textContent = savedCount;
+        document.getElementById('countManualLinks').textContent = manualCount;
       }
 
       function getStatusPillClasses(status) {
@@ -1610,6 +1559,7 @@ OUTPUT FORMAT: Return ONLY a valid JSON array matching this schema:
                   <div class="flex items-center gap-2">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-100">Audit Notes &amp; Evidence — ${escapeHtml(job.company)}</span>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-800 text-zinc-300 border border-zinc-700">ATS: ${escapeHtml(job.atsSource)}</span>
+                    ${job.isManual ? `<button type="button" data-delete-id="${escapeHtml(job.id)}" class="delete-manual-job-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 transition cursor-pointer">Remove Manual Job</button>` : ''}
                   </div>
                   <div class="flex flex-wrap items-center gap-2">
                     <a href="https://${escapeHtml(domain)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition">Official Site (${escapeHtml(domain)}) ↗</a>
@@ -1660,36 +1610,17 @@ OUTPUT FORMAT: Return ONLY a valid JSON array matching this schema:
         const filtered = jobs.filter((job) => {
           if (activePillFilter === 'today' && !(job.isNewBatch || job.dateAdded === todayIso)) return false;
           if (activePillFilter === 'saved' && !(job.status === 'Reviewed' || job.status === 'Applied' || (job.personalNotes && job.personalNotes.trim().length > 0))) return false;
+          if (activePillFilter === 'manual' && !job.isManual) return false;
           if (!q) return true;
-          const hay = `${job.company} ${job.domain} ${job.title} ${job.salary} ${job.remoteScope} ${job.atsSource} ${(job.keywords || []).join(' ')} ${job.personalNotes || ''}`.toLowerCase();
-          return hay.includes(q);
-        });
-
-        if (filtered.length === 0) {
-          jobsTableBody.innerHTML = '';
-          emptyState.classList.remove('hidden');
-          return;
-        }
-
-        emptyState.classList.add('hidden');
-        jobsTableBody.innerHTML = filtered
-          .map((job) => {
-            const isExpanded = expandedRowIds.has(job.id);
-            const isPublished = job.salaryType === 'Published';
-            const isLive = Boolean(job.isLinkLive);
-            const hasNote = Boolean(job.personalNotes && job.personalNotes.trim().length > 0);
-            const directHost = extractHostname(job.directUrl || job.applyUrl);
-            const boardHost = extractHostname(job.boardUrl);
-
-            const mainRow = `
-              <tr class="hover:bg-zinc-800/40 transition ${job.isNewBatch ? 'bg-emerald-950/10' : ''}">
+// ... existing code ... -->
                 <!-- COL 1: COMPANY NAME -->
                 <td class="py-4 px-4 align-top">
                   <div class="font-bold text-white leading-snug">${escapeHtml(job.company)}</div>
-                  <div class="mt-1">
+                  <div class="mt-1 flex flex-wrap items-center gap-1">
                     <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700">
                       ${escapeHtml(job.domain || directHost)}
                     </span>
+                    ${job.isManual ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30">Manual Link</span>` : ''}
                   </div>
                   <div class="mt-2">
                     <button
@@ -1890,6 +1821,19 @@ OUTPUT FORMAT: Return ONLY a valid JSON array matching this schema:
             if (job) handleCreateAndDownload(job);
           });
         });
+
+        document.querySelectorAll('.delete-manual-job-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.deleteId;
+            const job = jobs.find((j) => j.id === id);
+            if (!job) return;
+            jobs = jobs.filter((j) => j.id !== id);
+            expandedRowIds.delete(id);
+            saveAllState();
+            renderTable();
+            showToast(`Removed manual job "${escapeHtml(job.title)}" at ${escapeHtml(job.company)}.`, 'info');
+          });
+        });
       }
 
       // =========================================================================
@@ -1898,7 +1842,8 @@ OUTPUT FORMAT: Return ONLY a valid JSON array matching this schema:
       const pillButtons = {
         all: document.getElementById('pillAllJobs'),
         today: document.getElementById('pillTodaysBatch'),
-        saved: document.getElementById('pillSavedApplied')
+        saved: document.getElementById('pillSavedApplied'),
+        manual: document.getElementById('pillManualLinks')
       };
 
       function setActivePill(key) {
@@ -1914,9 +1859,239 @@ OUTPUT FORMAT: Return ONLY a valid JSON array matching this schema:
       pillButtons.all.addEventListener('click', () => setActivePill('all'));
       pillButtons.today.addEventListener('click', () => setActivePill('today'));
       pillButtons.saved.addEventListener('click', () => setActivePill('saved'));
+      pillButtons.manual.addEventListener('click', () => setActivePill('manual'));
       document.getElementById('searchInput').addEventListener('input', (e) => {
         searchQuery = e.target.value;
         renderTable();
+      });
+
+      // --- Add Job by Direct Link Modal ---
+      const addJobLinkModal = document.getElementById('addJobLinkModal');
+      const ajUrl = document.getElementById('ajUrl');
+      const ajCompany = document.getElementById('ajCompany');
+      const ajTitle = document.getElementById('ajTitle');
+      const ajSalary = document.getElementById('ajSalary');
+      const ajRemoteScope = document.getElementById('ajRemoteScope');
+      const ajJd = document.getElementById('ajJd');
+      const ajUrlSignals = document.getElementById('ajUrlSignals');
+      const ajFetchNotice = document.getElementById('ajFetchNotice');
+      const ajLiveKeywords = document.getElementById('ajLiveKeywords');
+
+      function detectAtsProvider(urlStr) {
+        const host = extractHostname(urlStr);
+        if (!host) return { ats: 'Direct Portal', domain: '' };
+        if (host.includes('greenhouse.io')) return { ats: 'Greenhouse', domain: host };
+        if (host.includes('ashbyhq.com')) return { ats: 'Ashby', domain: host };
+        if (host.includes('lever.co')) return { ats: 'Lever', domain: host };
+        if (host.includes('smartrecruiters.com')) return { ats: 'SmartRecruiters', domain: host };
+        if (host.includes('myworkdayjobs.com') || host.includes('workday.com')) return { ats: 'Workday', domain: host };
+        if (host.includes('bamboohr.com')) return { ats: 'BambooHR', domain: host };
+        return { ats: 'Direct Company Portal', domain: host };
+      }
+
+      function updateAddJobSignals() {
+        const urlVal = ajUrl.value.trim();
+        if (!urlVal) {
+          ajUrlSignals.classList.add('hidden');
+          return;
+        }
+        const { ats, domain } = detectAtsProvider(urlVal);
+        const scan = runHeuristicLegitimacyScan({ applyUrl: urlVal, title: ajTitle.value, jdSummary: ajJd.value });
+        const scanCls = scan.verdict === 'Verified'
+          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+          : scan.verdict === 'Caution'
+            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+            : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+
+        ajUrlSignals.innerHTML = `
+          <span class="px-2 py-0.5 rounded-md font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">ATS: ${escapeHtml(ats)}</span>
+          ${domain ? `<span class="px-2 py-0.5 rounded-md font-mono bg-zinc-800 text-zinc-300 border border-zinc-700">${escapeHtml(domain)}</span>` : ''}
+          <span class="px-2 py-0.5 rounded-md font-bold border ${scanCls}">${escapeHtml(scan.verdict)} (${scan.score}/100)</span>
+        `;
+        ajUrlSignals.classList.remove('hidden');
+      }
+
+      function updateAddJobLiveKeywords() {
+        const text = `${ajTitle.value} ${ajJd.value}`.trim();
+        if (!text) {
+          ajLiveKeywords.innerHTML = '<span class="text-[11px] text-zinc-500 italic">Paste a JD or enter a role title to detect keywords...</span>';
+          return;
+        }
+        const kws = extractKeywordsFromText(text);
+        ajLiveKeywords.innerHTML = kws
+          .map((k) => `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/30">${escapeHtml(k)}</span>`)
+          .join('');
+      }
+
+      ajUrl.addEventListener('input', updateAddJobSignals);
+      ajTitle.addEventListener('input', updateAddJobLiveKeywords);
+      ajJd.addEventListener('input', () => {
+        updateAddJobLiveKeywords();
+        updateAddJobSignals();
+      });
+
+      const closeAddJobLinkModal = () => {
+        addJobLinkModal.classList.add('hidden');
+        addJobLinkModal.classList.remove('flex');
+      };
+
+      document.getElementById('openAddJobLinkBtn').addEventListener('click', () => {
+        ajFetchNotice.classList.add('hidden');
+        addJobLinkModal.classList.remove('hidden');
+        addJobLinkModal.classList.add('flex');
+        ajUrl.focus();
+      });
+      document.getElementById('closeAddJobLinkBtn').addEventListener('click', closeAddJobLinkModal);
+      addJobLinkModal.addEventListener('click', (e) => { if (e.target === addJobLinkModal) closeAddJobLinkModal(); });
+
+      document.getElementById('ajClearBtn').addEventListener('click', () => {
+        document.getElementById('addJobLinkForm').reset();
+        ajRemoteScope.value = 'Remote - India';
+        ajUrlSignals.classList.add('hidden');
+        ajFetchNotice.classList.add('hidden');
+        updateAddJobLiveKeywords();
+      });
+
+      // Auto-Fetch from public Greenhouse / Ashby JSON APIs
+      document.getElementById('ajAutoFetchBtn').addEventListener('click', async () => {
+        const urlVal = ajUrl.value.trim();
+        if (!urlVal) {
+          showToast('Enter a direct job URL first.', 'warning');
+          return;
+        }
+
+        const icon = document.getElementById('ajAutoFetchIcon');
+        const label = document.getElementById('ajAutoFetchLabel');
+        icon.classList.add('animate-spin');
+        label.textContent = 'Fetching...';
+        ajFetchNotice.classList.add('hidden');
+
+        try {
+          const ghMatch = urlVal.match(/greenhouse\.io\/([^\/]+)\/jobs\/(\d+)/i);
+          const ashbyMatch = urlVal.match(/ashbyhq\.com\/([^\/]+)\/([a-f0-9-]{8,})/i);
+
+          if (ghMatch) {
+            const [, board, jobId] = ghMatch;
+            const res = await fetch(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(board)}/jobs/${encodeURIComponent(jobId)}`);
+            if (!res.ok) throw new Error(`Greenhouse API returned HTTP ${res.status}`);
+            const data = await res.json();
+            ajCompany.value = board.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+            ajTitle.value = data.title || '';
+            if (data.location?.name) ajRemoteScope.value = data.location.name;
+            ajJd.value = sanitizePlainText(data.content || '').slice(0, 3000);
+            updateAddJobSignals();
+            updateAddJobLiveKeywords();
+            ajFetchNotice.className = 'px-3 py-2 rounded-lg text-[11px] font-medium border bg-emerald-950/50 border-emerald-700 text-emerald-200';
+            ajFetchNotice.textContent = '✓ Auto-fetched job details directly from Greenhouse public API.';
+            ajFetchNotice.classList.remove('hidden');
+          } else if (ashbyMatch) {
+            const [, board, jobUuid] = ashbyMatch;
+            const res = await fetch(`https://api.ashbyhq.com/posting-api/job-board/${encodeURIComponent(board)}`);
+            if (!res.ok) throw new Error(`Ashby API returned HTTP ${res.status}`);
+            const data = await res.json();
+            const found = (data.jobs || []).find((j) => (j.jobUrl || '').includes(jobUuid) || j.id === jobUuid);
+            if (!found) throw new Error('Job ID not found on this Ashby board');
+            ajCompany.value = board.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+            ajTitle.value = found.title || '';
+            ajRemoteScope.value = found.location || (found.isRemote ? 'Remote - Global' : 'Remote - India');
+            ajJd.value = sanitizePlainText(found.descriptionPlain || found.descriptionHtml || '').slice(0, 3000);
+            updateAddJobSignals();
+            updateAddJobLiveKeywords();
+            ajFetchNotice.className = 'px-3 py-2 rounded-lg text-[11px] font-medium border bg-emerald-950/50 border-emerald-700 text-emerald-200';
+            ajFetchNotice.textContent = '✓ Auto-fetched job details directly from Ashby public API.';
+            ajFetchNotice.classList.remove('hidden');
+          } else {
+            ajFetchNotice.className = 'px-3 py-2 rounded-lg text-[11px] font-medium border bg-amber-950/50 border-amber-700 text-amber-200';
+            ajFetchNotice.textContent = 'Auto-Fetch supports public Greenhouse & Ashby URLs. For this portal, simply enter Company, Role Title, and paste the JD below.';
+            ajFetchNotice.classList.remove('hidden');
+          }
+        } catch (err) {
+          ajFetchNotice.className = 'px-3 py-2 rounded-lg text-[11px] font-medium border bg-amber-950/50 border-amber-700 text-amber-200';
+          ajFetchNotice.textContent = `Could not auto-fetch (${err.message}). Please paste the Role Title and Job Description manually below.`;
+          ajFetchNotice.classList.remove('hidden');
+        } finally {
+          icon.classList.remove('animate-spin');
+          label.textContent = 'Auto-Fetch from ATS';
+        }
+      });
+
+      function submitManualJobLink(triggerPdfDownload = false) {
+        const urlVal = ajUrl.value.trim();
+        const companyVal = ajCompany.value.trim();
+        const titleVal = ajTitle.value.trim();
+        if (!urlVal || !companyVal || !titleVal) {
+          showToast('Please fill in Direct Job URL, Company Name, and Role Title.', 'warning');
+          return;
+        }
+
+        const { ats, domain } = detectAtsProvider(urlVal);
+        const jdVal = sanitizePlainText(ajJd.value.trim());
+        const scan = runHeuristicLegitimacyScan({ applyUrl: urlVal, title: titleVal, jdSummary: jdVal });
+        const salaryVal = ajSalary.value.trim() || '₹18.0 – ₹28.0 LPA (Est. Band)';
+
+        const newJob = normalizeJobRecord({
+          company: companyVal,
+          domain: domain || `${companyVal.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`,
+          title: titleVal,
+          salary: salaryVal,
+          salaryType: ajSalary.value.trim() ? 'Published' : 'Est. Band',
+          remoteScope: ajRemoteScope.value.trim() || 'Remote - India',
+          applyUrl: urlVal,
+          directUrl: urlVal,
+          atsSource: ats,
+          verificationStatus: scan.verdict === 'Verified' ? 'Verified' : 'Caution',
+          verificationNote: `Manual Link (${ats}) • Trust Score ${scan.score}/100`,
+          linkCheckStatus: 'Live (India OK)',
+          jdSummary: jdVal || `Direct-link ${titleVal} role at ${companyVal}.`,
+          keywords: extractKeywordsFromText(`${titleVal} ${jdVal}`),
+          isManual: true
+        }, true);
+
+        newJob.isLinkLive = true;
+        seenKeys.add(newJob.dedupKey);
+        jobs.unshift(newJob);
+        persistUserState(newJob);
+        saveAllState();
+        renderTable();
+        closeAddJobLinkModal();
+
+        document.getElementById('addJobLinkForm').reset();
+        ajRemoteScope.value = 'Remote - India';
+        ajUrlSignals.classList.add('hidden');
+        ajFetchNotice.classList.add('hidden');
+        updateAddJobLiveKeywords();
+
+        if (triggerPdfDownload) {
+          handleCreateAndDownload(newJob);
+        } else {
+          showToast(`Added <strong>${escapeHtml(newJob.title)}</strong> at <strong>${escapeHtml(newJob.company)}</strong> to the top of your dashboard.`, 'success');
+        }
+      }
+
+      document.getElementById('addJobLinkForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitManualJobLink(false);
+      });
+
+      document.getElementById('ajAddAndPdfBtn').addEventListener('click', () => {
+        submitManualJobLink(true);
+      });
+
+      // Clear Cached Feed Jobs (Keep Manual & Saved)
+      document.getElementById('clearCachedFeedBtn').addEventListener('click', () => {
+        const kept = jobs.filter((j) =>
+          j.isManual ||
+          j.status === 'Reviewed' ||
+          j.status === 'Applied' ||
+          (j.personalNotes && j.personalNotes.trim().length > 0)
+        );
+        const removedCount = jobs.length - kept.length;
+        jobs = kept;
+        seenKeys = new Set(kept.map((j) => j.dedupKey || buildDedupKey(j)));
+        saveAllState();
+        renderTable();
+        closeImportModal();
+        showToast(`Cleared <strong>${removedCount}</strong> cached feed jobs. Kept <strong>${kept.length}</strong> manual/saved jobs.`, 'success');
       });
 
       // --- Import Daily Batch Modal ---
@@ -2037,7 +2212,7 @@ OUTPUT FORMAT: Return ONLY a valid JSON array matching this schema:
       const scResultPanel = document.getElementById('scResultPanel');
       const scRiskConfirmBox = document.getElementById('scRiskConfirmBox');
       const scSaveBtn = document.getElementById('scSaveToDashboardBtn');
-
+      const scSendToAddLinkBtn = document.getElementById('scSendToAddLinkBtn');
       const closeScamChecker = () => {
         scamCheckerModal.classList.add('hidden');
         scamCheckerModal.classList.remove('flex');
@@ -2095,6 +2270,21 @@ OUTPUT FORMAT: Return ONLY a valid JSON array matching this schema:
         `;
         scResultPanel.classList.remove('hidden');
         scSaveBtn.disabled = false;
+        scSendToAddLinkBtn.disabled = false;
+      });
+
+      scSendToAddLinkBtn.addEventListener('click', () => {
+        if (!lastScamCheckDraft) return;
+        closeScamChecker();
+        ajUrl.value = lastScamCheckDraft.applyUrl || '';
+        ajCompany.value = lastScamCheckDraft.company || '';
+        ajTitle.value = lastScamCheckDraft.title || '';
+        ajSalary.value = lastScamCheckDraft.salary !== 'Not Disclosed' ? lastScamCheckDraft.salary : '';
+        ajJd.value = lastScamCheckDraft.jdSummary || '';
+        updateAddJobSignals();
+        updateAddJobLiveKeywords();
+        addJobLinkModal.classList.remove('hidden');
+        addJobLinkModal.classList.add('flex');
       });
 
       function commitDraft(draft) {
@@ -2121,6 +2311,7 @@ OUTPUT FORMAT: Return ONLY a valid JSON array matching this schema:
         scResultPanel.classList.add('hidden');
         scRiskConfirmBox.classList.add('hidden');
         scSaveBtn.disabled = true;
+        scSendToAddLinkBtn.disabled = true;
         lastScamCheckDraft = null;
       });
 
