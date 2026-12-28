@@ -1,5 +1,212 @@
 [
   {
+    "company": "Canonical",
+    "domain": "canonical.com",
+    "title": "Embedded & Desktop Linux Systems Engineer - Optimisation",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Home based - Worldwide",
+    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/3821346",
+    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/3821346",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "DHCP",
+      "Linux"
+    ],
+    "jdSummary": "Work across the full Linux stack from kernel through GUI to optimise Ubuntu, the world’s most widely used Linux desktop and server, for the latest silicon. The role is a fast-paced, problem-solving role that’s challenging yet very exciting. The right candidate must be resourceful, articulate, and able to deliver on a w...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Canonical",
+    "domain": "canonical.com",
+    "title": "Senior Site Reliability Engineer",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Home based - Worldwide",
+    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/3029798",
+    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/3029798",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "Linux",
+      "Kubernetes"
+    ],
+    "jdSummary": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation and IoT. Our customers include the world's leadin...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Canonical",
+    "domain": "canonical.com",
+    "title": "Site Reliability Engineer",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Home based - Worldwide",
+    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/4468036",
+    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/4468036",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "Linux",
+      "Kubernetes"
+    ],
+    "jdSummary": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading pu...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Canonical",
+    "domain": "canonical.com",
+    "title": "Site Reliability / Gitops Engineer",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Home based - Worldwide",
+    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/1747487",
+    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/1747487",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "Firewall",
+      "Linux"
+    ],
+    "jdSummary": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leadi...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Canonical",
+    "domain": "canonical.com",
+    "title": "Ubuntu Security Engineer",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Home based - Worldwide",
+    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/2925180",
+    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/2925180",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "Exchange",
+      "Linux"
+    ],
+    "jdSummary": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leadi...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Twilio",
+    "domain": "twilio.com",
+    "title": "Technical Support engineer 2",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Remote - Japan",
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8469228",
+    "directUrl": "https://job-boards.greenhouse.io/twilio/jobs/8469228",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (twilio) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "IT Infrastructure",
+      "System Administration",
+      "Cloud",
+      "Remote"
+    ],
+    "jdSummary": "Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Twilio",
+    "domain": "twilio.com",
+    "title": "Technical Support Engineer 2",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Remote - Colombia",
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8435213",
+    "directUrl": "https://job-boards.greenhouse.io/twilio/jobs/8435213",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (twilio) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "IT Infrastructure",
+      "System Administration",
+      "Cloud",
+      "Remote"
+    ],
+    "jdSummary": "Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Replit",
+    "domain": "replit.com",
+    "title": "Security Engineer - Incident Response",
+    "salary": "₹18.0 – ₹30.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Remote - Foster City, CA",
+    "applyUrl": "https://jobs.ashbyhq.com/replit/de941de4-b0f2-4de8-a018-af667c67f33e",
+    "directUrl": "https://jobs.ashbyhq.com/replit/de941de4-b0f2-4de8-a018-af667c67f33e",
+    "atsSource": "Ashby",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Ashby ATS (replit) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "Linux",
+      "Kubernetes",
+      "SIEM",
+      "IAM"
+    ],
+    "jdSummary": "Replit is the agentic software creation platform that enables anyone to build applications using natural language. With millions of users worldwide, Replit is democratizing software development by removing traditional barriers to application creation. ABOUT THE ROLE We're looking for a Security Engineer with deep incid...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Replit",
+    "domain": "replit.com",
+    "title": "Staff Software Engineer, Financial Infrastructure",
+    "salary": "₹18.0 – ₹30.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Remote - Foster City, CA",
+    "applyUrl": "https://jobs.ashbyhq.com/replit/298db311-7d58-46f5-a6ec-8a10edcb43c2",
+    "directUrl": "https://jobs.ashbyhq.com/replit/298db311-7d58-46f5-a6ec-8a10edcb43c2",
+    "atsSource": "Ashby",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Ashby ATS (replit) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "IT Infrastructure",
+      "System Administration",
+      "Cloud",
+      "Remote"
+    ],
+    "jdSummary": "Replit is the agentic software creation platform that enables anyone to build applications using natural language. With millions of users worldwide, Replit is democratizing software development by removing traditional barriers to application creation. About the role: Make Replit the single place where businesses can bu...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Canonical",
+    "domain": "canonical.com",
+    "title": "Linux Cryptography and Security Engineer",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Home based - Worldwide",
+    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/4717512",
+    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/4717512",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "Linux"
+    ],
+    "jdSummary": "This is a unique opportunity to use your software engineering and cryptography skills to build and maintain the security foundation that enables Ubuntu and its users to operate securely and remain compliant to international information security standards such as FIPS 140-3 and Common Criteria. You will use your applied...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
     "company": "Twilio",
     "domain": "twilio.com",
     "title": "Technical Support Engineer 2",
