@@ -41,44 +41,6 @@
     "linkCheckStatus": "Live (India OK / HTTP 200)"
   },
   {
-    "company": "Twilio",
-    "domain": "twilio.com",
-    "title": "Technical Support Engineer 2",
-    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
-    "salaryType": "Est. Band",
-    "remoteScope": "Remote - India",
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
-    "directUrl": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
-    "atsSource": "Greenhouse",
-    "verificationStatus": "Verified",
-    "verificationNote": "Official Greenhouse ATS (twilio) + HTTP 200 checked",
-    "dateAdded": "2026-12-28",
-    "keywords": [
-      "SQL"
-    ],
-    "jdSummary": "Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of...",
-    "linkCheckStatus": "Live (India OK / HTTP 200)"
-  },
-  {
-    "company": "Twilio",
-    "domain": "twilio.com",
-    "title": "Technical Support Engineer 2",
-    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
-    "salaryType": "Est. Band",
-    "remoteScope": "Remote - India",
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8473209",
-    "directUrl": "https://job-boards.greenhouse.io/twilio/jobs/8473209",
-    "atsSource": "Greenhouse",
-    "verificationStatus": "Verified",
-    "verificationNote": "Official Greenhouse ATS (twilio) + HTTP 200 checked",
-    "dateAdded": "2026-12-28",
-    "keywords": [
-      "SQL"
-    ],
-    "jdSummary": "Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of...",
-    "linkCheckStatus": "Live (India OK / HTTP 200)"
-  },
-  {
     "company": "Outmarket",
     "domain": "outmarket.com",
     "title": "IT Engineer",
@@ -119,28 +81,6 @@
     "linkCheckStatus": "Live (India OK / HTTP 200)"
   },
   {
-    "company": "Supabase",
-    "domain": "supabase.com",
-    "title": "Product Lead - Infrastructure",
-    "salary": "₹18.0 – ₹30.0 LPA (Est. Band)",
-    "salaryType": "Est. Band",
-    "remoteScope": "Remote, Global",
-    "applyUrl": "https://jobs.ashbyhq.com/supabase/47bcfdb8-b954-423e-8a9e-85256434575c",
-    "directUrl": "https://jobs.ashbyhq.com/supabase/47bcfdb8-b954-423e-8a9e-85256434575c",
-    "atsSource": "Ashby",
-    "verificationStatus": "Verified",
-    "verificationNote": "Official Ashby ATS (supabase) + HTTP 200 checked",
-    "dateAdded": "2026-12-28",
-    "keywords": [
-      "IT Infrastructure",
-      "System Administration",
-      "Cloud",
-      "Remote"
-    ],
-    "jdSummary": "ABOUT SUPABASE Supabase is the open-source Postgres development platform. 10M+ developers and thousands of enterprises depend on it every day. Database, Auth, Storage, Edge Functions, Realtime and Vector Search run on one platform: the same compute, disks, network and control plane, in each region we operate. Supabase'...",
-    "linkCheckStatus": "Live (India OK / HTTP 200)"
-  },
-  {
     "company": "Qlub",
     "domain": "qlub.com",
     "title": "Cybersecurity Engineer",
@@ -161,28 +101,6 @@
       "EDR"
     ],
     "jdSummary": "Why qlub The end of a great meal shouldn't be the slow part. Waiting for the check, finding someone to take payment, splitting a bill by hand. qlub removes that friction. Guests scan a QR code and pay in seconds. No app, no download, no waiting. From Pay-at-Table and Digital Menus to Order-and-Pay, Payment Links, and S...",
-    "linkCheckStatus": "Live (India OK / HTTP 200)"
-  },
-  {
-    "company": "Twilio",
-    "domain": "twilio.com",
-    "title": "Technical Support Engineer 2",
-    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
-    "salaryType": "Est. Band",
-    "remoteScope": "Remote - India",
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
-    "directUrl": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
-    "atsSource": "Greenhouse",
-    "verificationStatus": "Verified",
-    "verificationNote": "Official Greenhouse ATS (twilio) + HTTP 200 checked",
-    "dateAdded": "2026-12-28",
-    "keywords": [
-      "IT Infrastructure",
-      "System Administration",
-      "Cloud",
-      "Remote"
-    ],
-    "jdSummary": "Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to<a class=\"c-link\" href=\"https://customers.twilio.com/&quo...",
     "linkCheckStatus": "Live (India OK / HTTP 200)"
   }
 ]
