@@ -20,7 +20,6 @@ HEADERS = {
     "Accept": "application/json, text/html;q=0.9,*/*;q=0.8",
 }
 
-# Target role keywords (weighted toward SysAdmin, M365, IT Infra, Cloud, Security)
 TITLE_INCLUDE = [
     "system admin", "sysadmin", "systems engineer", "infrastructure",
     "m365", "microsoft 365", "office 365", "entra", "intune", "active directory",
@@ -39,7 +38,6 @@ TITLE_EXCLUDE = [
     "accounting", "customer success", "sdr", "bdr"
 ]
 
-# Keywords used for scoring best matches to your resume
 PRIORITY_KEYWORDS = [
     "microsoft 365", "m365", "entra", "azure ad", "intune", "active directory",
     "windows server", "vmware", "hyper-v", "veeam", "firewall", "fortinet",
@@ -48,7 +46,6 @@ PRIORITY_KEYWORDS = [
     "azure", "aws", "terraform", "linux", "kubernetes", "siem", "edr", "iam", "itsm"
 ]
 
-# India / Global remote eligibility filters
 GEO_ALLOW = [
     "india", "apac", "asia", "sea", "southeast asia", "worldwide",
     "global", "anywhere", "international", "everywhere", "work from anywhere"
@@ -72,7 +69,6 @@ SCAM_PATTERNS = [
 
 SHORTENER_DOMAINS = {"bit.ly", "tinyurl.com", "t.co", "rb.gy", "is.gd", "ow.ly"}
 
-# Public company ATS boards (no API key required)
 GREENHOUSE_BOARDS = [
     "cloudflare", "twilio", "coinbase", "gitlab", "okta", "mongodb",
     "databricks", "elastic", "amtechsoftware", "insurityindia", "alphasense",
@@ -127,19 +123,17 @@ def is_target_role(title):
     return any(good in t for good in TITLE_INCLUDE)
 
 
-ef is_india_or_global_remote(location, text=""):
+def is_india_or_global_remote(location, text=""):
     loc = (location or "").lower()
     combined = f"{loc} {(text or '')[:1500].lower()}"
     if any(block in loc for block in GEO_BLOCK):
         return False
     if any(block in combined for block in ["us only", "usa only", "must reside in the us", "must be located in the united states"]):
         return False
-    # --- 2-line strict remote tweak ---
     if any(x in loc for x in ["hybrid", "on-site", "onsite"]):
         return False
     if not any(r in loc for r in ["remote", "anywhere", "worldwide", "global", "distributed"]):
         return False
-    # ----------------------------------
     if any(allow in loc for allow in GEO_ALLOW):
         return True
     if "remote" in loc and any(allow in combined for allow in ["india", "worldwide", "anywhere", "apac", "global"]):
@@ -384,7 +378,6 @@ def main():
     existing_jobs = load_json(JOBS_FILE, [])
     seen_keys = set(load_json(SEEN_FILE, []))
 
-# Clean existing jdSummary fields and record seen keys
     for ej in existing_jobs:
         if ej.get("jdSummary"):
             ej["jdSummary"] = clean_html(ej["jdSummary"])
@@ -398,7 +391,6 @@ def main():
     candidates.extend(fetch_himalayas())
     print(f"Total raw matching candidates: {len(candidates)}")
 
-    # Deduplicate and rank by best match
     unique_candidates = []
     batch_seen = set()
     for job in candidates:
