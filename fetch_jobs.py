@@ -127,13 +127,19 @@ def is_target_role(title):
     return any(good in t for good in TITLE_INCLUDE)
 
 
-def is_india_or_global_remote(location, text=""):
+ef is_india_or_global_remote(location, text=""):
     loc = (location or "").lower()
     combined = f"{loc} {(text or '')[:1500].lower()}"
     if any(block in loc for block in GEO_BLOCK):
         return False
     if any(block in combined for block in ["us only", "usa only", "must reside in the us", "must be located in the united states"]):
         return False
+    # --- 2-line strict remote tweak ---
+    if any(x in loc for x in ["hybrid", "on-site", "onsite"]):
+        return False
+    if not any(r in loc for r in ["remote", "anywhere", "worldwide", "global", "distributed"]):
+        return False
+    # ----------------------------------
     if any(allow in loc for allow in GEO_ALLOW):
         return True
     if "remote" in loc and any(allow in combined for allow in ["india", "worldwide", "anywhere", "apac", "global"]):
