@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 import requests
 
 MAX_NEW_PER_RUN = 10
+MAX_PER_COMPANY_PER_RUN = 2
 MAX_POOL_SIZE = 100
 JOBS_FILE = "jobs.json"
 SEEN_FILE = "seen_jobs.json"
@@ -37,6 +38,7 @@ TITLE_EXCLUDE = [
     "ml engineer", "ai engineer", "qa engineer", "test engineer", "sdet",
     "firmware", "embedded", "blockchain", "web developer", "kernel",
     "linux admin", "linux engineer", "linux systems", "unix admin", "rhel",
+    "product manager", "product lead", "product owner", "program manager",
     "sales", "account executive", "recruiter", "marketing", "designer",
     "copywriter", "legal", "counsel", "intern", "internship", "hr ",
     "human resources", "finance", "accounting", "customer success", "sdr", "bdr"
@@ -50,7 +52,6 @@ PRIORITY_KEYWORDS = [
     "soc 2", "iso 27001", "azure", "aws", "siem", "edr", "iam", "itsm", "okta"
 ]
 
-# Enterprise IT / Windows / Endpoint / Cloud Admin signals
 WINDOWS_IT_SIGNALS = [
     "windows", "microsoft 365", "m365", "office 365", "o365", "active directory",
     "entra", "azure ad", "intune", "google workspace", "macos", "jamf", "addigy",
@@ -59,12 +60,10 @@ WINDOWS_IT_SIGNALS = [
     "itsm", "servicenow", "jira service", "cloudflare", "keeper", "1password", "workplace"
 ]
 
-# Linux-only signals (rejected if paired with zero Windows/M365/IT Admin signals)
 LINUX_ONLY_SIGNALS = [
     "linux", "ubuntu", "rhel", "red hat", "redhat", "centos", "debian", "unix", "kernel"
 ]
 
-# Software development / coding-heavy signals (2+ matches = rejected)
 CODING_HEAVY_SIGNALS = [
     "software development", "software engineering", "writing production code",
     "production code", "data structures and algorithms", "algorithms and data structures",
@@ -74,7 +73,6 @@ CODING_HEAVY_SIGNALS = [
     "java ", "spring boot", "django", "flask", "kotlin", "swift", "object-oriented"
 ]
 
-# Foreign countries, cities, and regions to block when India is not in the location
 FOREIGN_LOCATIONS = [
     "united states", "usa", "u.s.", "us only", "americas", "north america", "latam",
     "latin america", "canada", "mexico", "brazil", "colombia", "argentina", "chile",
@@ -142,11 +140,15 @@ def clean_html(raw):
     return text
 
 
-def make_dedupe_key(company, title, url):
+def make_role_key(company, title):
     c = re.sub(r"[^a-z0-9]", "", (company or "").lower())
     t = re.sub(r"[^a-z0-9]", "", (title or "").lower())
+    return f"{c}|{t}"
+
+
+def make_dedupe_key(company, title, url):
     u = (url or "").split("?")[0].rstrip("/").lower()
-    return f"{c}|{t}|{u}"
+    return f"{make_role_key(company, title)}|{u}"
 
 
 def is_target_role(title):
@@ -159,12 +161,10 @@ def is_target_role(title):
 def passes_tech_stack_filter(title, desc):
     low = f"{title} {desc}".lower()
 
-    # Reject software development / coding-heavy roles
     coding_hits = sum(1 for kw in CODING_HEAVY_SIGNALS if kw in low)
     if coding_hits >= 2:
         return False
 
-    # Reject Linux-only roles (mentions Linux/Unix without Windows/M365/Endpoint/IT signals)
     linux_hits = sum(1 for kw in LINUX_ONLY_SIGNALS if kw in low)
     it_hits = sum(1 for kw in WINDOWS_IT_SIGNALS if kw in low)
     if linux_hits >= 1 and it_hits == 0:
@@ -177,13 +177,11 @@ def is_india_or_global_remote(location, text=""):
     loc = (location or "").strip().lower()
     combined = f"{loc} {(text or '')[:1500].lower()}"
 
-    # 1. Must be strictly remote (no hybrid/on-site)
     if any(x in loc for x in ["hybrid", "on-site", "onsite", "in-office", "in office"]):
         return False
     if not any(r in loc for r in ["remote", "anywhere", "worldwide", "global", "distributed"]):
         return False
 
-    # 2. Block explicit residency locks in description
     if any(block in combined for block in [
         "us only", "usa only", "u.s. only", "united states only",
         "must reside in the us", "must be located in the united states",
@@ -192,17 +190,14 @@ def is_india_or_global_remote(location, text=""):
     ]):
         return False
 
-    # 3. Explicitly Remote India -> Allow
     if "india" in loc:
         return True
 
-    # 4. Block any specific foreign country, city, region, or US state in location
     if any(f in loc for f in FOREIGN_LOCATIONS):
         return False
     if US_STATE_RE.search(loc):
         return False
 
-    # 5. Allow only explicit Worldwide / Global / APAC in the location field itself
     if any(allow in loc for allow in ["worldwide", "global", "anywhere", "apac", "asia", "southeast asia", "everywhere", "international"]):
         return True
 
@@ -453,22 +448,37 @@ def main():
     existing_jobs = load_json(JOBS_FILE, [])
     seen_keys = set(load_json(SEEN_FILE, []))
 
-    # Auto-purge old non-India, Linux-only, or SWE listings already in jobs.json
+    seen_role_keys = set()
+    for k in seen_keys:
+        parts = k.split("|")
+        if len(parts) >= 2:
+            seen_role_keys.add(f"{parts[0]}|{parts[1]}")
+
+    # Auto-purge duplicates, non-India, Linux-only, SWE, and Product roles from jobs.json
     cleaned_existing = []
+    existing_role_keys = set()
     for ej in existing_jobs:
         summary = clean_html(ej.get("jdSummary", ""))
         ej["jdSummary"] = summary
+        company = ej.get("company", "")
         title = ej.get("title", "")
+        url = ej.get("applyUrl", "")
         loc = ej.get("remoteScope", "")
-        seen_keys.add(make_dedupe_key(ej.get("company"), title, ej.get("applyUrl")))
+        role_key = make_role_key(company, title)
+        full_key = make_dedupe_key(company, title, url)
+        seen_keys.add(full_key)
+        seen_role_keys.add(role_key)
+        if role_key in existing_role_keys:
+            continue
         if (
             is_target_role(title)
             and is_india_or_global_remote(loc, summary)
             and passes_tech_stack_filter(title, summary)
         ):
+            existing_role_keys.add(role_key)
             cleaned_existing.append(ej)
 
-    print(f"Retained {len(cleaned_existing)} of {len(existing_jobs)} existing jobs after strict filter.")
+    print(f"Retained {len(cleaned_existing)} of {len(existing_jobs)} existing jobs after strict filter & dedupe.")
     print("Fetching candidates from Greenhouse, Ashby, Remotive, and Himalayas...")
     candidates = []
     candidates.extend(fetch_greenhouse())
@@ -478,27 +488,34 @@ def main():
     print(f"Total raw matching candidates: {len(candidates)}")
 
     unique_candidates = []
-    batch_seen = set()
+    batch_role_keys = set()
     for job in candidates:
-        key = make_dedupe_key(job["company"], job["title"], job["applyUrl"])
-        if key in seen_keys or key in batch_seen:
+        role_key = make_role_key(job["company"], job["title"])
+        full_key = make_dedupe_key(job["company"], job["title"], job["applyUrl"])
+        if full_key in seen_keys or role_key in seen_role_keys or role_key in batch_role_keys:
             continue
-        batch_seen.add(key)
-        unique_candidates.append((score_job(job), key, job))
+        batch_role_keys.add(role_key)
+        unique_candidates.append((score_job(job), full_key, role_key, job))
 
     unique_candidates.sort(key=lambda x: x[0], reverse=True)
 
     added = []
-    for _, key, job in unique_candidates:
+    company_counts = {}
+    for _, full_key, role_key, job in unique_candidates:
         if len(added) >= MAX_NEW_PER_RUN:
             break
+        comp_norm = re.sub(r"[^a-z0-9]", "", (job["company"] or "").lower())
+        if company_counts.get(comp_norm, 0) >= MAX_PER_COMPANY_PER_RUN:
+            continue
         ok, status_note = verify_live_url(job["applyUrl"])
         if not ok:
             print(f"Skipped dead/blocked link: {job['company']} - {job['title']} ({status_note})")
             continue
         job["linkCheckStatus"] = status_note
         added.append(job)
-        seen_keys.add(key)
+        seen_keys.add(full_key)
+        seen_role_keys.add(role_key)
+        company_counts[comp_norm] = company_counts.get(comp_norm, 0) + 1
         print(f"Added: {job['company']} — {job['title']} ({job['remoteScope']})")
         time.sleep(0.3)
 
