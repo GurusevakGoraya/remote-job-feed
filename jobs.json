@@ -1,5 +1,216 @@
 [
   {
+    "company": "Twilio",
+    "domain": "twilio.com",
+    "title": "Technical Support Engineer 2",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Remote - India",
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
+    "directUrl": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (twilio) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "SQL"
+    ],
+    "jdSummary": "Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Twilio",
+    "domain": "twilio.com",
+    "title": "Technical Support Engineer 2",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Remote - India",
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
+    "directUrl": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (twilio) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "SQL"
+    ],
+    "jdSummary": "Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Twilio",
+    "domain": "twilio.com",
+    "title": "Technical Support Engineer 2",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Remote - India",
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8473209",
+    "directUrl": "https://job-boards.greenhouse.io/twilio/jobs/8473209",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (twilio) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "SQL"
+    ],
+    "jdSummary": "Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Canonical",
+    "domain": "canonical.com",
+    "title": "Senior Site Reliability / Gitops Engineer",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Home based - Worldwide",
+    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/5517891",
+    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/5517891",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "Firewall",
+      "Linux",
+      "Kubernetes"
+    ],
+    "jdSummary": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leadi...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Supabase",
+    "domain": "supabase.com",
+    "title": "Storage Platform Engineer",
+    "salary": "₹18.0 – ₹30.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Remote, Global",
+    "applyUrl": "https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e",
+    "directUrl": "https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e",
+    "atsSource": "Ashby",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Ashby ATS (supabase) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "AWS",
+      "Linux",
+      "Kubernetes"
+    ],
+    "jdSummary": "ABOUT SUPABASE Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. ABOUT THE ROLE Supabase runs millions of Po...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Zscaler",
+    "domain": "zscaler.com",
+    "title": "Senior Technical Support Engineer",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Melbourne, AUS; Remote - Canberra, Australia; Sydney, AUS",
+    "applyUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5246313007",
+    "directUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5246313007",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (zscaler) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "Firewall",
+      "VPN",
+      "Exchange",
+      "DNS",
+      "AWS"
+    ],
+    "jdSummary": "Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands of customers from cyberattacks and data loss by securely connecting users, devices, and applications in any location. Distributed across 2...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Zscaler",
+    "domain": "zscaler.com",
+    "title": "Senior Technical Support Engineer",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Melbourne, AUS; Remote - Canberra, Australia; Sydney, AUS",
+    "applyUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5246315007",
+    "directUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5246315007",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (zscaler) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "Firewall",
+      "VPN",
+      "Exchange",
+      "DNS",
+      "AWS"
+    ],
+    "jdSummary": "Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands of customers from cyberattacks and data loss by securely connecting users, devices, and applications in any location. Distributed across 2...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Qlub",
+    "domain": "qlub.com",
+    "title": "Cybersecurity Engineer",
+    "salary": "₹18.0 – ₹30.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Remote - Colombo, Sri Lanka",
+    "applyUrl": "https://jobs.ashbyhq.com/qlub/db8e14f1-1de5-4742-961d-fc2066bbdb49",
+    "directUrl": "https://jobs.ashbyhq.com/qlub/db8e14f1-1de5-4742-961d-fc2066bbdb49",
+    "atsSource": "Ashby",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Ashby ATS (qlub) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "Soc 2",
+      "Iso 27001",
+      "AWS",
+      "SIEM",
+      "EDR"
+    ],
+    "jdSummary": "Why qlub The end of a great meal shouldn't be the slow part. Waiting for the check, finding someone to take payment, splitting a bill by hand. qlub removes that friction. Guests scan a QR code and pay in seconds. No app, no download, no waiting. From Pay-at-Table and Digital Menus to Order-and-Pay, Payment Links, and S...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Qlub",
+    "domain": "qlub.com",
+    "title": "Cybersecurity Engineer",
+    "salary": "₹18.0 – ₹30.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Remote - Karachi, Pakistan",
+    "applyUrl": "https://jobs.ashbyhq.com/qlub/e3f2459f-c5c8-4432-a81d-cb6da49c7774",
+    "directUrl": "https://jobs.ashbyhq.com/qlub/e3f2459f-c5c8-4432-a81d-cb6da49c7774",
+    "atsSource": "Ashby",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Ashby ATS (qlub) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "Soc 2",
+      "Iso 27001",
+      "AWS",
+      "SIEM",
+      "EDR"
+    ],
+    "jdSummary": "Why qlub The end of a great meal shouldn't be the slow part. Waiting for the check, finding someone to take payment, splitting a bill by hand. qlub removes that friction. Guests scan a QR code and pay in seconds. No app, no download, no waiting. From Pay-at-Table and Digital Menus to Order-and-Pay, Payment Links, and S...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Canonical",
+    "domain": "canonical.com",
+    "title": "Cloud Engineering Manager",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Home based - Worldwide",
+    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/4676649",
+    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/4676649",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
+    "dateAdded": "2026-12-28",
+    "keywords": [
+      "Linux",
+      "Kubernetes"
+    ],
+    "jdSummary": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leadi...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
     "company": "Mongodb",
     "domain": "mongodb.com",
     "title": "Manager, Client Platform Engineering",
@@ -22,7 +233,7 @@
       "Linux",
       "ITSM"
     ],
-    "jdSummary": "&lt;p&gt;We are looking for a Manager, Client Platform Engineering to own MongoDB&#39;s endpoint platform worldwide. You&#39;ll lead a globally distributed team responsible for macOS, Windows, and Linux endpoints, mobile device and application management, zero-touch provisioning, on-time operating system and patch deli...",
+    "jdSummary": "We are looking for a Manager, Client Platform Engineering to own MongoDB's endpoint platform worldwide. You'll lead a globally distributed team responsible for macOS, Windows, and Linux endpoints, mobile device and application management, zero-touch provisioning, on-time operating system and patch deli...",
     "linkCheckStatus": "Live (India OK / HTTP 200)"
   },
   {
@@ -132,7 +343,7 @@
       "Linux",
       "IAM"
     ],
-    "jdSummary": "&lt;p&gt;Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the worl...",
+    "jdSummary": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the worl...",
     "linkCheckStatus": "Live (India OK / HTTP 200)"
   },
   {
@@ -244,7 +455,7 @@
       "AWS",
       "Terraform"
     ],
-    "jdSummary": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Secure Every Identity, from AI to Human&lt;br&gt;&lt;br&gt;&lt;/strong&gt;Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. Thi...",
+    "jdSummary": "Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. Thi...",
     "linkCheckStatus": "Live (India OK / HTTP 200)"
   },
   {
@@ -268,7 +479,7 @@
       "Kubernetes",
       "IAM"
     ],
-    "jdSummary": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Secure Every Identity, from AI to Human&lt;br&gt;&lt;br&gt;&lt;/strong&gt;Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. Thi...",
+    "jdSummary": "Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. Thi...",
     "linkCheckStatus": "Live (India OK / HTTP 200)"
   },
   {
@@ -292,7 +503,7 @@
       "Kubernetes",
       "IAM"
     ],
-    "jdSummary": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Secure Every Identity, from AI to Human&lt;br&gt;&lt;br&gt;&lt;/strong&gt;Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. Thi...",
+    "jdSummary": "Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. Thi...",
     "linkCheckStatus": "Live (India OK / HTTP 200)"
   },
   {
@@ -315,7 +526,7 @@
       "Kubernetes",
       "IAM"
     ],
-    "jdSummary": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Secure Every Identity, from AI to Human&lt;br&gt;&lt;br&gt;&lt;/strong&gt;Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. Thi...",
+    "jdSummary": "Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. Thi...",
     "linkCheckStatus": "Live (India OK / HTTP 200)"
   },
   {
@@ -338,7 +549,7 @@
       "Kubernetes",
       "EDR"
     ],
-    "jdSummary": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Secure Every Identity, from AI to Human&lt;br&gt;&lt;br&gt;&lt;/strong&gt;Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. Thi...",
+    "jdSummary": "Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. Thi...",
     "linkCheckStatus": "Live (India OK / HTTP 200)"
   },
   {
@@ -406,7 +617,7 @@
       "Cloud",
       "Remote"
     ],
-    "jdSummary": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Who we are&amp;nbsp;&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to&lt;a class=&quot;c-link&quot; href=&quot;https://customers.twilio.com/&quo...",
+    "jdSummary": "Who we are At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to<a class=\"c-link\" href=\"https://customers.twilio.com/&quo...",
     "linkCheckStatus": "Live (India OK / HTTP 200)"
   },
   {
@@ -428,7 +639,7 @@
       "Kubernetes",
       "IAM"
     ],
-    "jdSummary": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Secure Every Identity, from AI to Human&lt;br&gt;&lt;br&gt;&lt;/strong&gt;Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. Thi...",
+    "jdSummary": "Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. Thi...",
     "linkCheckStatus": "Live (India OK / HTTP 200)"
   },
   {

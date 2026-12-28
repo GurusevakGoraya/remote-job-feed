@@ -1,5 +1,7 @@
 [
+  "canonical|cloudengineeringmanager|https://job-boards.greenhouse.io/canonical/jobs/4676649",
   "canonical|distributedsystemsengineer|https://job-boards.greenhouse.io/canonical/jobs/4581200",
+  "canonical|seniorsitereliabilitygitopsengineer|https://job-boards.greenhouse.io/canonical/jobs/5517891",
   "mongodb|managerclientplatformengineering|https://www.mongodb.com/careers/job",
   "okta|managersitereliabilityengineer|https://www.okta.com/company/careers/job-listing",
   "okta|staffnetworkengineer|https://www.okta.com/company/careers/job-listing",
@@ -11,6 +13,8 @@
   "outmarket|itengineer|https://jobs.ashbyhq.com/outmarket/527e02fd-d54a-4440-9b6c-924e679dd825",
   "outmarket|securityengineer|https://jobs.ashbyhq.com/outmarket/bba04db6-c2da-4abc-92e6-af14ee02a3b5",
   "qlub|cybersecurityengineer|https://jobs.ashbyhq.com/qlub/acca7830-c6b1-46e2-ac39-d9cae1adc885",
+  "qlub|cybersecurityengineer|https://jobs.ashbyhq.com/qlub/db8e14f1-1de5-4742-961d-fc2066bbdb49",
+  "qlub|cybersecurityengineer|https://jobs.ashbyhq.com/qlub/e3f2459f-c5c8-4432-a81d-cb6da49c7774",
   "replit|engineeringmanagersecuritycloudinfrastructureapplicationsecurity|https://jobs.ashbyhq.com/replit/2b296184-4ef9-4587-98ec-cd20f39e003e",
   "replit|securityengineervulnmanagementinfra|https://jobs.ashbyhq.com/replit/4b290489-9ce6-45f9-bbc8-e1baa4bd8b6f",
   "supabase|cloudplatformengineer|https://jobs.ashbyhq.com/supabase/5d09daeb-2d7e-42de-9151-81a1341195c4",
@@ -18,5 +22,11 @@
   "supabase|platformengineeredgenetworking|https://jobs.ashbyhq.com/supabase/6c9de03c-e289-4612-9045-492985d0274b",
   "supabase|productleadinfrastructure|https://jobs.ashbyhq.com/supabase/47bcfdb8-b954-423e-8a9e-85256434575c",
   "supabase|sitereliabilityengineer|https://jobs.ashbyhq.com/supabase/ed6cedb1-b9bf-4609-ac5c-c75c33b31bf3",
-  "twilio|technicalsupportengineer2|https://job-boards.greenhouse.io/twilio/jobs/8028473"
+  "supabase|storageplatformengineer|https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e",
+  "twilio|technicalsupportengineer2|https://job-boards.greenhouse.io/twilio/jobs/8028473",
+  "twilio|technicalsupportengineer2|https://job-boards.greenhouse.io/twilio/jobs/8414242",
+  "twilio|technicalsupportengineer2|https://job-boards.greenhouse.io/twilio/jobs/8473209",
+  "twilio|technicalsupportengineer2|https://job-boards.greenhouse.io/twilio/jobs/8486142",
+  "zscaler|seniortechnicalsupportengineer|https://job-boards.greenhouse.io/zscaler/jobs/5246313007",
+  "zscaler|seniortechnicalsupportengineer|https://job-boards.greenhouse.io/zscaler/jobs/5246315007"
 ]
