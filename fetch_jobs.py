@@ -1,4 +1,5 @@
 import datetime
+import html
 import json
 import os
 import re
@@ -105,7 +106,9 @@ def save_json(path, data):
 def clean_html(raw):
     if not raw:
         return ""
-    text = re.sub(r"<[^>]+>", " ", str(raw))
+    text = html.unescape(str(raw))
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
@@ -375,8 +378,10 @@ def main():
     existing_jobs = load_json(JOBS_FILE, [])
     seen_keys = set(load_json(SEEN_FILE, []))
 
-    # Ensure existing jobs are recorded in seen_keys
+# Clean existing jdSummary fields and record seen keys
     for ej in existing_jobs:
+        if ej.get("jdSummary"):
+            ej["jdSummary"] = clean_html(ej["jdSummary"])
         seen_keys.add(make_dedupe_key(ej.get("company"), ej.get("title"), ej.get("applyUrl")))
 
     print("Fetching candidates from Greenhouse, Ashby, Remotive, and Himalayas...")
