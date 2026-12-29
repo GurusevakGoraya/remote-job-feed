@@ -25,6 +25,8 @@ jobs:
         run: pip install requests
 
       - name: Fetch and verify 10 new remote jobs
+        env:
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
         run: python fetch_jobs.py
 
       - name: Commit updated jobs.json
