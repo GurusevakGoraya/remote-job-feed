@@ -1,5 +1,67 @@
 [
   {
+    "company": "Eurofins",
+    "domain": "eurofins.com",
+    "title": "Infrastructure IT Network Engineer",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Remote - Bengaluru - India",
+    "applyUrl": "https://jobs.smartrecruiters.com/Eurofins/744000168863769",
+    "directUrl": "https://jobs.smartrecruiters.com/Eurofins/744000168863769",
+    "atsSource": "SmartRecruiters",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official SmartRecruiters ATS (Eurofins) + HTTP 200 checked",
+    "dateAdded": "2026-12-29",
+    "keywords": [
+      "IT Infrastructure",
+      "System Administration",
+      "Cloud",
+      "Remote"
+    ],
+    "jdSummary": "Infrastructure IT Network Engineer at Eurofins (Remote - Bengaluru - India). Department: IT.",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Canonical",
+    "domain": "canonical.com",
+    "title": "Head of Security Operations",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Home based - Worldwide",
+    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/4209375",
+    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/4209375",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
+    "dateAdded": "2026-12-29",
+    "keywords": [
+      "Firewall",
+      "Iso 27001"
+    ],
+    "jdSummary": "This global leadership role in cyber security is to manage the Security Operations (SecOps) team responsible for design, implementation and evolution of Canonical security practices, techniques, tools, systems and policies. The team is the primary owner of strategy and practices that determine how Canonical secures its...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
+    "company": "Canonical",
+    "domain": "canonical.com",
+    "title": "Staff Security Operations Engineer",
+    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
+    "salaryType": "Est. Band",
+    "remoteScope": "Home based - Worldwide",
+    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6485081",
+    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/6485081",
+    "atsSource": "Greenhouse",
+    "verificationStatus": "Verified",
+    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
+    "dateAdded": "2026-12-29",
+    "keywords": [
+      "Iso 27001",
+      "SSO"
+    ],
+    "jdSummary": "We have opened several senior/staff Security Operations Engineer (SOC) positions, creating a new team reporting to the CISO. We are looking for a range of experience in these positions - at the high end we are looking for deep experience defending highly contested critical assets and high-value cyber targets against ad...",
+    "linkCheckStatus": "Live (India OK / HTTP 200)"
+  },
+  {
     "company": "Purestorage",
     "domain": "purestorage.com",
     "title": "Regional Partner Solutions Architect, Central ",
@@ -82,26 +144,6 @@
       "Vmware",
       "Firewall",
       "Exchange",
-      "SSO"
-    ],
-    "jdSummary": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation and IoT. Our customers include the world's leadin...",
-    "linkCheckStatus": "Live (India OK / HTTP 200)"
-  },
-  {
-    "company": "Canonical",
-    "domain": "canonical.com",
-    "title": "Cloud Support Engineer",
-    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
-    "salaryType": "Est. Band",
-    "remoteScope": "Home based - Worldwide",
-    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/2456563",
-    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/2456563",
-    "atsSource": "Greenhouse",
-    "verificationStatus": "Verified",
-    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
-    "dateAdded": "2026-12-29",
-    "keywords": [
-      "Firewall",
       "SSO"
     ],
     "jdSummary": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation and IoT. Our customers include the world's leadin...",
