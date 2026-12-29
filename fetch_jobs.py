@@ -216,7 +216,12 @@ def passes_scam_check(url, text):
     return True
 
 
+BOT_WALLED_DOMAINS = ("indeed.co.in", "in.indeed.com", "indeed.com", "naukri.com", "linkedin.com")
+
 def verify_live_url(url):
+    host = urlparse(url).netloc.lower().replace("www.", "")
+    if any(d in host for d in BOT_WALLED_DOMAINS):
+        return True, "Live via JSearch (India Portal)"
     try:
         r = requests.get(url, headers=HEADERS, timeout=10, allow_redirects=True)
         if r.status_code != 200:
