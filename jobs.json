@@ -1,43 +1,5 @@
 [
   {
-    "company": "Canonical",
-    "domain": "canonical.com",
-    "title": "Software Support Engineer",
-    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
-    "salaryType": "Est. Band",
-    "remoteScope": "Home based - Worldwide",
-    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6635593",
-    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/6635593",
-    "atsSource": "Greenhouse",
-    "verificationStatus": "Verified",
-    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
-    "dateAdded": "2026-12-30",
-    "keywords": [
-      "SSO"
-    ],
-    "jdSummary": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leadi...",
-    "linkCheckStatus": "Live (India OK / HTTP 200)"
-  },
-  {
-    "company": "Canonical",
-    "domain": "canonical.com",
-    "title": "Support Engineering Manager",
-    "salary": "₹18.0 – ₹28.0 LPA (Est. Band)",
-    "salaryType": "Est. Band",
-    "remoteScope": "Home based - Worldwide",
-    "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6854119",
-    "directUrl": "https://job-boards.greenhouse.io/canonical/jobs/6854119",
-    "atsSource": "Greenhouse",
-    "verificationStatus": "Verified",
-    "verificationNote": "Official Greenhouse ATS (canonical) + HTTP 200 checked",
-    "dateAdded": "2026-12-30",
-    "keywords": [
-      "SSO"
-    ],
-    "jdSummary": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leadi...",
-    "linkCheckStatus": "Live (India OK / HTTP 200)"
-  },
-  {
     "company": "Eurofins",
     "domain": "eurofins.com",
     "title": "Infrastructure IT Network Engineer",
