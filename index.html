@@ -777,7 +777,7 @@
         <span class="status-sep">|</span>
         <span>Last Refreshed: <strong id="statusLastRefreshed" class="status-val">—</strong></span>
         <span class="status-sep">|</span>
-        <span>Feed: <strong id="statusFeedLabel" class="status-val indigo">Live GitHub Pages (jobs.json)</strong></span>
+        <span>Feed: <a id="statusFeedLabel" href="https://gurusevakgoraya.github.io/remote-job-feed/jobs.json" target="_blank" rel="noopener noreferrer" class="status-val indigo" style="text-decoration: underline;">Live GitHub Pages (jobs.json)</a></span>
       </div>
       <div>
         <span class="badge badge-slate">LocalStorage Active</span>
@@ -1228,8 +1228,18 @@ Return ONLY a valid JSON array:
         return `${c}|${t}|${u}`;
       }
 
+      function makeRoleKey(job) {
+        const c = String(job.company || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const t = String(job.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        return `${c}|${t}`;
+      }
+
       function todayIstIso() {
         return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+      }
+
+      function isStrictTodaysNew(job, todayIso) {
+        return job.status === 'New' && String(job.dateAdded || '').slice(0, 10) === todayIso;
       }
 
       function formatShortDate(dateStr) {
@@ -1393,11 +1403,13 @@ Return ONLY a valid JSON array:
         let skipped = 0;
         const fresh = [];
         const existingMap = new Map(jobs.map((j) => [j.dedupKey || makeKey(j), j]));
+        const existingRoleSet = new Set(jobs.map((j) => makeRoleKey(j)));
 
         for (const raw of rawList) {
           if (!raw || !raw.company || !raw.title) continue;
           const k = makeKey(raw);
-          if (existingMap.has(k) || seenKeys.has(k)) {
+          const rk = makeRoleKey(raw);
+          if (existingMap.has(k) || existingRoleSet.has(rk) || seenKeys.has(k)) {
             skipped++;
             const ex = existingMap.get(k);
             if (ex && raw.jdSummary) ex.jdSummary = decodeAndCleanHtml(raw.jdSummary);
@@ -1405,9 +1417,10 @@ Return ONLY a valid JSON array:
           }
           if (added >= limit) continue;
 
-          const norm = normalizeJob(raw, true);
+          const norm = normalizeJob(raw, false);
           seenKeys.add(k);
           existingMap.set(k, norm);
+          existingRoleSet.add(rk);
           fresh.push(norm);
           added++;
         }
@@ -1674,8 +1687,8 @@ Return ONLY a valid JSON array:
 
         const today = todayIstIso();
         document.getElementById('cntAll').textContent = jobs.length;
-        document.getElementById('cntToday').textContent = jobs.filter((j) => j.isNewBatch || j.dateAdded === today).length;
-        document.getElementById('cntSaved').textContent = jobs.filter((j) => j.status === 'Reviewed' || j.status === 'Applied' || (j.personalNotes && j.personalNotes.trim())).length;
+        document.getElementById('cntToday').textContent = jobs.filter((j) => isStrictTodaysNew(j, today)).length;
+        document.getElementById('cntSaved').textContent = jobs.filter((j) => j.status === 'Reviewed' || j.status === 'Applied').length;
         document.getElementById('cntManual').textContent = jobs.filter((j) => j.isManual).length;
       }
 
@@ -1735,12 +1748,21 @@ Return ONLY a valid JSON array:
         const today = todayIstIso();
 
         const filtered = jobs.filter((j) => {
-          if (activeFilter === 'today' && !(j.isNewBatch || j.dateAdded === today)) return false;
-          if (activeFilter === 'saved' && !(j.status === 'Reviewed' || j.status === 'Applied' || (j.personalNotes && j.personalNotes.trim()))) return false;
+          if (activeFilter === 'today' && !isStrictTodaysNew(j, today)) return false;
+          if (activeFilter === 'saved' && !(j.status === 'Reviewed' || j.status === 'Applied')) return false;
           if (activeFilter === 'manual' && !j.isManual) return false;
           if (!q) return true;
           const hay = `${j.company} ${j.title} ${j.remoteScope} ${j.atsSource} ${j.jdSummary} ${(j.keywords || []).join(' ')}`.toLowerCase();
           return hay.includes(q);
+        });
+
+        // Sort: newest dateAdded first, with "New" status prioritized at the top
+        filtered.sort((a, b) => {
+          const dateA = String(a.dateAdded || '');
+          const dateB = String(b.dateAdded || '');
+          if (dateB !== dateA) return dateB.localeCompare(dateA);
+          const rank = (s) => (s === 'New' ? 0 : s === 'Reviewed' ? 1 : 2);
+          return rank(a.status) - rank(b.status);
         });
 
         if (!filtered.length) {
@@ -1752,7 +1774,7 @@ Return ONLY a valid JSON array:
 
         tbody.innerHTML = filtered.map((job) => {
           const isExp = expandedIds.has(job.id);
-          const isToday = job.isNewBatch || job.dateAdded === today;
+          const showNewBadge = isStrictTodaysNew(job, today);
           const stClass = job.status === 'Applied' ? 'badge-applied' : job.status === 'Reviewed' ? 'badge-reviewed' : 'badge-slate';
           const verClass = job.verificationStatus === 'Verified' ? 'badge-verified' : job.verificationStatus === 'Replaced' ? 'badge-replaced' : 'badge-caution';
 
@@ -1768,7 +1790,7 @@ Return ONLY a valid JSON array:
               <td>
                 <div class="role-title">${esc(job.title)}</div>
                 <div class="meta-row">
-                  ${isToday ? '<span class="badge badge-new">NEW</span>' : ''}
+                  ${showNewBadge ? '<span class="badge badge-new">NEW</span>' : ''}
                   ${job.isManual ? '<span class="badge badge-manual">Manual Link</span>' : ''}
                   <span class="badge badge-scope">${esc(job.remoteScope)}</span>
                   <span class="badge badge-slate">Added: ${esc(formatShortDate(job.dateAdded))}</span>
