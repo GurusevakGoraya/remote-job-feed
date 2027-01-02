@@ -12,8 +12,9 @@ import requests
 MAX_NEW_PER_RUN = 15
 MAX_PER_COMPANY_PER_RUN = 2
 MAX_POOL_SIZE = 200
-MIN_SALARY_INR = 1200000  # ₹12 LPA minimum
-MIN_SALARY_USD = 14000    # ~₹12 LPA equivalent
+MAX_SALARY_LOOKUPS_PER_RUN = 6  # Protects JSearch 200 req/month free quota
+MIN_SALARY_INR = 1200000        # ₹12 LPA minimum
+MIN_SALARY_USD = 14000          # ~₹12 LPA equivalent
 JOBS_FILE = "jobs.json"
 SEEN_FILE = "seen_jobs.json"
 
@@ -25,32 +26,27 @@ HEADERS = {
     "Accept": "application/json, application/xml, text/xml, text/html;q=0.9,*/*;q=0.8",
 }
 
-# Portals/APIs that either block datacenter bots with HTTP 403 or just returned live listings via official API
 TRUSTED_OR_BOT_WALLED_DOMAINS = (
     "indeed.co.in", "in.indeed.com", "indeed.com", "naukri.com", "linkedin.com",
     "remoteok.com", "weworkremotely.com", "workingnomads.com", "himalayas.app", "jobicy.com"
 )
 
 TITLE_INCLUDE = [
-    # SysAdmin, M365, Endpoint & Infrastructure
     "system admin", "sysadmin", "systems engineer", "system engineer", "infrastructure",
     "infrastructure support", "m365", "microsoft 365", "office 365", "entra", "intune",
     "active directory", "windows server", "vmware", "hyper-v", "veeam", "endpoint",
     "workplace", "it operations", "it engineer", "it specialist", "it administrator",
     "it analyst", "it systems", "corporate it", "enterprise it", "google workspace",
     "desktop engineer", "desktop support", "mdm", "mac admin",
-    # Tier 2 - Tier 3 Help Desk & Technical Support
     "tier 2", "tier 3", "tier ii", "tier iii", "l2 ", "l3 ", "level 2", "level 3",
     "help desk", "helpdesk", "service desk", "it support", "technical support",
     "support engineer", "support specialist", "escalation", "service delivery",
     "application support", "cloud support", "production support",
-    # Network, Cloud & Security / SOC
     "network engineer", "network admin", "network support", "firewall", "cloud engineer",
     "cloud operations", "cloud admin", "azure", "security engineer", "cybersecurity",
     "security analyst", "security operations", "soc analyst", "soc engineer", "soc lead",
     "soc manager", "soc specialist", "incident response", "threat analyst", "siem",
     "iam", "identity",
-    # Tech / IT / Support Team Leads & Managers (non-coding)
     "it manager", "it lead", "it team lead", "support lead", "support team lead",
     "support manager", "helpdesk lead", "help desk lead", "helpdesk manager",
     "service desk lead", "service desk manager", "infrastructure lead",
@@ -59,17 +55,14 @@ TITLE_INCLUDE = [
 ]
 
 TITLE_EXCLUDE = [
-    # Software development / coding roles
     "software engineer", "software developer", "developer", "programmer", "swe",
     "backend", "back-end", "frontend", "front-end", "full stack", "fullstack", "full-stack",
     "ios", "android", "mobile", "data engineer", "data scientist", "machine learning",
     "ml engineer", "ai engineer", "qa engineer", "test engineer", "sdet", "automation qa",
     "firmware", "embedded", "blockchain", "web developer", "kernel", "devops developer",
     "linux admin", "linux engineer", "linux systems", "unix admin", "rhel",
-    # Entry-level / Tier 1
     "tier 1", "tier i ", "l1 ", "level 1", "intern", "internship", "fresher",
     "entry level", "entry-level", "apprentice", "trainee",
-    # Non-IT / Business roles
     "product manager", "product lead", "product owner", "program manager",
     "sales", "account executive", "recruiter", "marketing", "designer", "copywriter",
     "legal", "counsel", "hr ", "human resources", "finance", "accounting",
@@ -77,7 +70,6 @@ TITLE_EXCLUDE = [
     "video editor", "bookkeeper", "payroll", "supply chain", "logistics"
 ]
 
-# Context check when a title only matches generic "team lead" or "technical lead"
 IT_LEAD_CONTEXT = [
     "it ", "infrastructure", "support", "helpdesk", "help desk", "service desk",
     "soc", "security", "cloud", "system", "network", "operations", "endpoint",
@@ -110,7 +102,6 @@ LINUX_ONLY_SIGNALS = [
     "linux", "ubuntu", "rhel", "red hat", "redhat", "centos", "debian", "unix", "kernel"
 ]
 
-# Significant coding / software engineering requirements (minimal JSON, Bash, PowerShell, YAML, KQL are allowed)
 CODING_HEAVY_SIGNALS = [
     "software development", "software engineering", "writing production code",
     "production code", "data structures and algorithms", "algorithms and data structures",
@@ -149,7 +140,6 @@ SCAM_PATTERNS = [
 
 SHORTENER_DOMAINS = {"bit.ly", "tinyurl.com", "t.co", "rb.gy", "is.gd", "ow.ly"}
 
-# Supplementary direct ATS boards (runs alongside the 6 open, company-agnostic dynamic feeds)
 GREENHOUSE_BOARDS = [
     "cloudflare", "twilio", "coinbase", "gitlab", "okta", "mongodb",
     "databricks", "elastic", "amtechsoftware", "insurityindia", "alphasense",
@@ -233,7 +223,6 @@ def is_target_role(title, desc=""):
         return False
     if not any(good in t for good in TITLE_INCLUDE):
         return False
-    # If title only matched generic "team lead" / "technical lead", require IT/Support/SOC context
     if ("team lead" in t or "technical lead" in t) and not any(ctx in t for ctx in IT_LEAD_CONTEXT):
         if not any(ctx in (desc or "")[:1200].lower() for ctx in IT_LEAD_CONTEXT):
             return False
@@ -243,7 +232,6 @@ def is_target_role(title, desc=""):
 def passes_tech_stack_filter(title, desc):
     low = f"{title} {desc}".lower()
 
-    # Reject significant coding / software development requirements
     coding_hits = sum(1 for kw in CODING_HEAVY_SIGNALS if kw in low)
     if coding_hits >= 2:
         return False
@@ -253,7 +241,6 @@ def passes_tech_stack_filter(title, desc):
     ]):
         return False
 
-    # Reject Linux-only roles (allow if paired with Windows/M365/SOC/Helpdesk/IT Admin signals)
     linux_hits = sum(1 for kw in LINUX_ONLY_SIGNALS if kw in low)
     it_hits = sum(1 for kw in WINDOWS_IT_SOC_SIGNALS if kw in low)
     if linux_hits >= 1 and it_hits == 0:
@@ -270,12 +257,11 @@ def passes_salary_floor(min_sal=None, max_sal=None, currency="INR"):
         top_val = max(vals)
         cur = (currency or "INR").upper()
         if cur == "INR":
-            # Handle values in lakhs (e.g. 12) vs full rupees (e.g. 1200000)
             if top_val < 200:
                 return top_val >= 12
             return top_val >= MIN_SALARY_INR
         if cur in ("USD", "EUR", "GBP", "CAD", "AUD"):
-            if top_val < 200:  # hourly rate
+            if top_val < 200:
                 return top_val >= 7
             return top_val >= MIN_SALARY_USD
     except Exception:
@@ -283,15 +269,143 @@ def passes_salary_floor(min_sal=None, max_sal=None, currency="INR"):
     return True
 
 
+def format_numeric_salary(min_s, max_s, currency="INR", period="YEAR"):
+    """Formats numeric salary ranges cleanly (LPA for INR, annual for USD/EUR/GBP)."""
+    try:
+        cur = (currency or "INR").upper()
+        per = (period or "YEAR").upper()
+        mult = 12 if "MONTH" in per else (2080 if "HOUR" in per else 1)
+
+        lo = float(min_s) * mult if min_s else None
+        hi = float(max_s) * mult if max_s else None
+        if not lo and not hi:
+            return ""
+        if cur == "INR":
+            if lo and hi:
+                return f"₹{lo / 100000:.1f} – ₹{hi / 100000:.1f} LPA"
+            val = lo or hi
+            return f"~₹{val / 100000:.1f} LPA"
+        if lo and hi:
+            return f"{cur} {int(lo):,} – {int(hi):,}/yr"
+        val = lo or hi
+        return f"~{cur} {int(val):,}/yr"
+    except Exception:
+        return ""
+
+
+def extract_salary_from_text(text):
+    """Extracts explicitly published salary ranges from job descriptions if API field is blank."""
+    if not text:
+        return ""
+    sample = text[:5000]
+
+    # INR LPA patterns: e.g. "15 - 22 LPA", "₹14.5 – ₹20 LPA", "INR 18 LPA"
+    m = re.search(
+        r"(?:₹|rs\.?|inr)?\s*(\d{1,2}(?:\.\d{1,2})?)\s*(?:[-–—to]+)\s*(?:₹|rs\.?|inr)?\s*(\d{1,2}(?:\.\d{1,2})?)\s*(?:lpa|lakhs?|lacs?)\b",
+        sample,
+        re.IGNORECASE,
+    )
+    if m:
+        lo, hi = float(m.group(1)), float(m.group(2))
+        if 3 <= lo <= hi <= 150:
+            return f"₹{lo:.1f} – ₹{hi:.1f} LPA"
+
+    # USD/EUR/GBP full annual ranges: e.g. "$70,000 - $95,000", "USD 60,000 – 85,000"
+    m = re.search(
+        r"(USD|EUR|GBP|\$|€|£)\s*(\d{2,3},\d{3})\s*(?:[-–—to]+)\s*(?:USD|EUR|GBP|\$|€|£)?\s*(\d{2,3},\d{3})",
+        sample,
+        re.IGNORECASE,
+    )
+    if m:
+        sym = m.group(1).upper()
+        cur = {"$": "USD", "€": "EUR", "£": "GBP"}.get(sym, sym)
+        return f"{cur} {m.group(2)} – {m.group(3)}/yr"
+
+    # Short k ranges: e.g. "$80k - $110k"
+    m = re.search(
+        r"(USD|EUR|GBP|\$|€|£)\s*(\d{2,3})\s*k\s*(?:[-–—to]+)\s*(?:USD|EUR|GBP|\$|€|£)?\s*(\d{2,3})\s*k\b",
+        sample,
+        re.IGNORECASE,
+    )
+    if m:
+        sym = m.group(1).upper()
+        cur = {"$": "USD", "€": "EUR", "£": "GBP"}.get(sym, sym)
+        return f"{cur} {int(m.group(2)) * 1000:,} – {int(m.group(3)) * 1000:,}/yr"
+
+    return ""
+
+
+def format_salary(raw_sal, desc=""):
+    """Returns published salary from API or JD text; otherwise strictly Unlisted."""
+    if raw_sal and str(raw_sal).strip() not in ("", "None", "null", "0"):
+        return str(raw_sal).strip(), "Published"
+    from_desc = extract_salary_from_text(desc)
+    if from_desc:
+        return from_desc, "Published"
+    return "Unlisted", "Unlisted"
+
+
+def lookup_company_salary_estimate(company, title, remote_scope, cache):
+    """Queries JSearch /company-job-salary for employee-reported estimates (Glassdoor/Indeed/etc.)."""
+    api_key = os.environ.get("RAPIDAPI_KEY", "").strip()
+    if not api_key or not company or company.lower() in ("unknown", "weworkremotely employer"):
+        return None, None
+
+    cache_key = make_role_key(company, title)
+    if cache_key in cache:
+        return cache[cache_key]
+
+    clean_title = re.sub(r"\(.*?\)", "", title).split("-")[0].split("|")[0].strip()
+    loc = "India" if "india" in (remote_scope or "").lower() else "India"
+
+    try:
+        r = requests.get(
+            "https://jsearch.p.rapidapi.com/company-job-salary",
+            headers={
+                "X-RapidAPI-Key": api_key,
+                "X-RapidAPI-Host": "jsearch.p.rapidapi.com",
+            },
+            params={
+                "company": company,
+                "job_title": clean_title,
+                "location": loc,
+                "location_type": "COUNTRY",
+            },
+            timeout=12,
+        )
+        if r.status_code != 200:
+            cache[cache_key] = (None, None)
+            return None, None
+
+        entries = r.json().get("data") or []
+        for entry in entries:
+            min_s = entry.get("min_salary") or entry.get("min_base_salary")
+            max_s = entry.get("max_salary") or entry.get("max_base_salary")
+            med_s = entry.get("median_salary") or entry.get("median_base_salary")
+            cur = entry.get("salary_currency") or "INR"
+            period = entry.get("salary_period") or "YEAR"
+            publisher = (entry.get("publisher_name") or "Employee Data").strip()
+
+            if min_s or max_s or med_s:
+                formatted = format_numeric_salary(min_s or med_s, max_s or med_s, cur, period)
+                if formatted:
+                    res = (f"{formatted} (Est.)", f"Est. ({publisher})")
+                    cache[cache_key] = res
+                    return res
+    except Exception:
+        pass
+
+    cache[cache_key] = (None, None)
+    return None, None
+
+
 def is_india_or_global_remote(location, text="", default_global=False):
     loc = (location or "").strip().lower()
     combined = f"{loc} {(text or '')[:1800].lower()}"
 
-    # 1. Must be strictly remote (no hybrid/on-site)
     if any(x in loc for x in ["hybrid", "on-site", "onsite", "in-office", "in office"]):
         return False
 
-    # 2. Block explicit residency locks in location or description
     if any(block in combined for block in [
         "us only", "usa only", "u.s. only", "united states only",
         "must reside in the us", "must be located in the united states",
@@ -302,7 +416,6 @@ def is_india_or_global_remote(location, text="", default_global=False):
     ]):
         return False
 
-    # 3. Explicitly mentions India, APAC, Asia, Worldwide, Global, or Anywhere in location -> Allow
     if any(allow in loc for allow in [
         "india", "apac", "asia", "southeast asia", "worldwide",
         "global", "anywhere", "everywhere", "international"
@@ -310,14 +423,11 @@ def is_india_or_global_remote(location, text="", default_global=False):
         if default_global or any(r in loc for r in ["remote", "anywhere", "worldwide", "global", "distributed"]):
             return True
 
-    # 4. Block specific foreign countries, cities, regions, or US states in location
     if any(f in loc for f in FOREIGN_LOCATIONS):
         return False
     if US_STATE_RE.search(loc):
         return False
 
-    # 5. For pure-remote dynamic boards (RemoteOK, WWR, Himalayas, Remotive, WorkingNomads),
-    # blank or generic "Remote" with no foreign lock means global remote
     if default_global and loc in ("", "remote", "100% remote", "fully remote", "remote work", "distributed"):
         return True
 
@@ -384,29 +494,18 @@ def score_job(job):
         score += 14
     score += len(job.get("keywords", [])) * 4
     if job.get("salaryType") == "Published":
-        score += 15
+        score += 18
     return score
 
 
-def format_salary(raw_sal, default_band="₹12.0 – ₹24.0 LPA (Est. Band)"):
-    if raw_sal and str(raw_sal).strip() not in ("", "None", "null"):
-        return str(raw_sal).strip(), "Published"
-    return default_band, "Est. Band"
-
-
-# --- COMPANY-AGNOSTIC DYNAMIC FEEDS (NOT RESTRICTED TO A HANDFUL OF COMPANIES) ---
+# --- COMPANY-AGNOSTIC DYNAMIC FEEDS ---
 
 def fetch_himalayas_search():
     results = []
     queries = [
-        "system administrator",
-        "help desk",
-        "soc analyst",
-        "infrastructure support",
-        "microsoft 365",
-        "it team lead",
-        "technical support engineer",
-        "security operations"
+        "system administrator", "help desk", "soc analyst",
+        "infrastructure support", "microsoft 365", "it team lead",
+        "technical support engineer", "security operations"
     ]
     for q in queries:
         try:
@@ -436,8 +535,8 @@ def fetch_himalayas_search():
                     continue
                 if not passes_scam_check(link, desc):
                     continue
-                raw_sal = f"{cur} {int(min_s):,} – {int(max_s):,}" if min_s and max_s else ""
-                sal, sal_type = format_salary(raw_sal)
+                raw_sal = format_numeric_salary(min_s, max_s, cur, "YEAR") if (min_s or max_s) else ""
+                sal, sal_type = format_salary(raw_sal, desc)
                 results.append({
                     "company": company,
                     "domain": urlparse(link).netloc.replace("www.", ""),
@@ -476,11 +575,8 @@ def fetch_remoteok():
             loc = (j.get("location") or "").strip() or "Remote - Worldwide"
             desc = clean_html(j.get("description", ""))
             link = j.get("apply_url") or j.get("url") or ""
-            min_s, max_s = j.get("salary_min"), j.get("salary_max")
-            if min_s == 0:
-                min_s = None
-            if max_s == 0:
-                max_s = None
+            min_s = j.get("salary_min") or None
+            max_s = j.get("salary_max") or None
             if not passes_salary_floor(min_s, max_s, "USD"):
                 continue
             if not is_target_role(title, desc):
@@ -491,8 +587,8 @@ def fetch_remoteok():
                 continue
             if not passes_scam_check(link, desc):
                 continue
-            raw_sal = f"USD {int(min_s):,} – {int(max_s):,}" if min_s and max_s else ""
-            sal, sal_type = format_salary(raw_sal)
+            raw_sal = format_numeric_salary(min_s, max_s, "USD", "YEAR") if (min_s or max_s) else ""
+            sal, sal_type = format_salary(raw_sal, desc)
             results.append({
                 "company": company,
                 "domain": urlparse(link).netloc.replace("www.", ""),
@@ -544,7 +640,7 @@ def fetch_weworkremotely():
                     continue
                 if not passes_scam_check(link, desc):
                     continue
-                sal, sal_type = format_salary("")
+                sal, sal_type = format_salary("", desc)
                 results.append({
                     "company": company,
                     "domain": "weworkremotely.com",
@@ -586,7 +682,7 @@ def fetch_workingnomads():
                 continue
             if not passes_scam_check(link, desc):
                 continue
-            sal, sal_type = format_salary("")
+            sal, sal_type = format_salary("", desc)
             results.append({
                 "company": company,
                 "domain": urlparse(link).netloc.replace("www.", ""),
@@ -629,7 +725,7 @@ def fetch_remotive():
                     continue
                 if not passes_scam_check(link, desc):
                     continue
-                sal, sal_type = format_salary(j.get("salary"))
+                sal, sal_type = format_salary(j.get("salary"), desc)
                 results.append({
                     "company": company,
                     "domain": urlparse(link).netloc.replace("www.", ""),
@@ -679,8 +775,8 @@ def fetch_jobicy():
                     continue
                 if not passes_scam_check(link, desc):
                     continue
-                raw_sal = f"{cur} {min_s} – {max_s}" if min_s and max_s else ""
-                sal, sal_type = format_salary(raw_sal)
+                raw_sal = format_numeric_salary(min_s, max_s, cur, "YEAR") if (min_s or max_s) else ""
+                sal, sal_type = format_salary(raw_sal, desc)
                 results.append({
                     "company": company,
                     "domain": urlparse(link).netloc.replace("www.", ""),
@@ -752,7 +848,10 @@ def fetch_india_portals_jsearch():
                 if not is_remote and "remote" not in f"{title} {desc[:400]}".lower():
                     continue
 
-                min_s, max_s, cur = j.get("job_min_salary"), j.get("job_max_salary"), j.get("job_salary_currency") or "INR"
+                min_s = j.get("job_min_salary")
+                max_s = j.get("job_max_salary")
+                cur = j.get("job_salary_currency") or "INR"
+                per = j.get("job_salary_period") or "YEAR"
                 if not passes_salary_floor(min_s, max_s, cur):
                     continue
                 if not is_target_role(title, desc):
@@ -764,8 +863,8 @@ def fetch_india_portals_jsearch():
                 if not passes_scam_check(link, desc):
                     continue
 
-                raw_sal = f"{cur} {int(min_s):,} – {int(max_s):,}" if min_s and max_s else ""
-                sal, sal_type = format_salary(raw_sal)
+                raw_sal = format_numeric_salary(min_s, max_s, cur, per) if (min_s or max_s) else ""
+                sal, sal_type = format_salary(raw_sal, desc)
                 emp_site = j.get("employer_website") or link
                 domain = urlparse(emp_site).netloc.replace("www.", "") or urlparse(link).netloc.replace("www.", "")
 
@@ -791,7 +890,7 @@ def fetch_india_portals_jsearch():
     return results
 
 
-# --- DIRECT ATS BOARDS (SUPPLEMENTARY HIGH-SIGNAL LAYER) ---
+# --- DIRECT ATS BOARDS ---
 
 def fetch_greenhouse_board(board):
     results = []
@@ -814,12 +913,13 @@ def fetch_greenhouse_board(board):
             if not passes_scam_check(link, desc):
                 continue
             company = board.replace("-", " ").title()
+            sal, sal_type = format_salary("", desc)
             results.append({
                 "company": company,
                 "domain": f"{board}.com",
                 "title": title,
-                "salary": "₹12.0 – ₹24.0 LPA (Est. Band)",
-                "salaryType": "Est. Band",
+                "salary": sal,
+                "salaryType": sal_type,
                 "remoteScope": loc or "Remote - India",
                 "applyUrl": link,
                 "directUrl": link,
@@ -859,12 +959,17 @@ def fetch_ashby_board(board):
             if not passes_scam_check(link, desc):
                 continue
             company = board.replace("-", " ").title()
+            comp_str = ""
+            comp_obj = j.get("compensation") or {}
+            if isinstance(comp_obj, dict) and comp_obj.get("compensationTierSummary"):
+                comp_str = comp_obj.get("compensationTierSummary")
+            sal, sal_type = format_salary(comp_str, desc)
             results.append({
                 "company": company,
                 "domain": f"{board}.com",
                 "title": title,
-                "salary": "₹12.0 – ₹26.0 LPA (Est. Band)",
-                "salaryType": "Est. Band",
+                "salary": sal,
+                "salaryType": sal_type,
                 "remoteScope": loc,
                 "applyUrl": link,
                 "directUrl": link,
@@ -905,12 +1010,22 @@ def fetch_lever_board(board):
             if not passes_scam_check(link, desc):
                 continue
             company = board.replace("-", " ").title()
+            sal_range = j.get("salaryRange") or {}
+            raw_sal = ""
+            if isinstance(sal_range, dict) and (sal_range.get("min") or sal_range.get("max")):
+                raw_sal = format_numeric_salary(
+                    sal_range.get("min"),
+                    sal_range.get("max"),
+                    sal_range.get("currency") or "USD",
+                    sal_range.get("interval") or "YEAR",
+                )
+            sal, sal_type = format_salary(raw_sal, desc)
             results.append({
                 "company": company,
                 "domain": f"{board}.com",
                 "title": title,
-                "salary": "₹12.0 – ₹24.0 LPA (Est. Band)",
-                "salaryType": "Est. Band",
+                "salary": sal,
+                "salaryType": sal_type,
                 "remoteScope": loc,
                 "applyUrl": link,
                 "directUrl": link,
@@ -961,12 +1076,13 @@ def fetch_smartrecruiters_board(company_id):
                 continue
             if not passes_scam_check(link, desc):
                 continue
+            sal, sal_type = format_salary("", desc)
             results.append({
                 "company": company_name,
                 "domain": f"{re.sub(r'[^a-z0-9]', '', company_id.lower())}.com",
                 "title": title,
-                "salary": "₹12.0 – ₹24.0 LPA (Est. Band)",
-                "salaryType": "Est. Band",
+                "salary": sal,
+                "salaryType": sal_type,
                 "remoteScope": loc,
                 "applyUrl": link,
                 "directUrl": link,
@@ -988,7 +1104,6 @@ def fetch_all_sources():
 
     tasks = []
     with ThreadPoolExecutor(max_workers=16) as executor:
-        # Open, company-agnostic dynamic feeds
         tasks.append((executor.submit(fetch_himalayas_search), "Himalayas"))
         tasks.append((executor.submit(fetch_remoteok), "RemoteOK"))
         tasks.append((executor.submit(fetch_weworkremotely), "WeWorkRemotely"))
@@ -997,7 +1112,6 @@ def fetch_all_sources():
         tasks.append((executor.submit(fetch_jobicy), "Jobicy"))
         tasks.append((executor.submit(fetch_india_portals_jsearch), "Indeed/Naukri"))
 
-        # Supplementary direct ATS boards
         for b in GREENHOUSE_BOARDS:
             tasks.append((executor.submit(fetch_greenhouse_board, b), "Greenhouse"))
         for b in ASHBY_BOARDS:
@@ -1034,6 +1148,16 @@ def main():
     for ej in existing_jobs:
         summary = clean_html(ej.get("jdSummary", ""))
         ej["jdSummary"] = summary
+        # Strip old hardcoded placeholder salary bands
+        if ej.get("salaryType") == "Est. Band" or "(Est. Band)" in str(ej.get("salary", "")):
+            extracted = extract_salary_from_text(summary)
+            if extracted:
+                ej["salary"] = extracted
+                ej["salaryType"] = "Published"
+            else:
+                ej["salary"] = "Unlisted"
+                ej["salaryType"] = "Unlisted"
+
         company = ej.get("company", "")
         title = ej.get("title", "")
         url = ej.get("applyUrl", "")
@@ -1071,6 +1195,9 @@ def main():
 
     added = []
     company_counts = {}
+    salary_cache = {}
+    salary_lookups_used = 0
+
     for _, full_key, role_key, job in unique_candidates:
         if len(added) >= MAX_NEW_PER_RUN:
             break
@@ -1082,11 +1209,22 @@ def main():
             print(f"Skipped dead/blocked link: {job['company']} - {job['title']} ({status_note})")
             continue
         job["linkCheckStatus"] = status_note
+
+        # If salary is Unlisted, try employee-reported estimate (Glassdoor/Indeed/etc.) via JSearch
+        if job.get("salaryType") == "Unlisted" and salary_lookups_used < MAX_SALARY_LOOKUPS_PER_RUN:
+            est_sal, est_type = lookup_company_salary_estimate(
+                job["company"], job["title"], job["remoteScope"], salary_cache
+            )
+            salary_lookups_used += 1
+            if est_sal:
+                job["salary"] = est_sal
+                job["salaryType"] = est_type
+
         added.append(job)
         seen_keys.add(full_key)
         seen_role_keys.add(role_key)
         company_counts[comp_norm] = company_counts.get(comp_norm, 0) + 1
-        print(f"Added: {job['company']} — {job['title']} ({job['remoteScope']}) [{job['atsSource']}]")
+        print(f"Added: {job['company']} — {job['title']} | {job['salary']} [{job['salaryType']}]")
         time.sleep(0.15)
 
     updated_pool = (added + cleaned_existing)[:MAX_POOL_SIZE]
