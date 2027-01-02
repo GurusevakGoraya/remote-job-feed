@@ -1,5 +1,31 @@
 [
   {
+    "company": "Carrot",
+    "domain": "jobicy.com",
+    "title": "Sr. Security Operations Manager",
+    "salary": "Unlisted",
+    "salaryType": "Unlisted",
+    "remoteScope": "Remote - Anywhere",
+    "applyUrl": "https://jobicy.com/jobs/174452-sr-security-operations-manager-2",
+    "directUrl": "https://jobicy.com/jobs/174452-sr-security-operations-manager-2",
+    "atsSource": "Jobicy",
+    "verificationStatus": "Verified",
+    "verificationNote": "Jobicy remote feed",
+    "dateAdded": "2027-01-02",
+    "keywords": [
+      "Google Workspace",
+      "SOC",
+      "SIEM",
+      "Incident Response",
+      "Soc 2",
+      "Iso 27001",
+      "OKTA",
+      "Endpoint"
+    ],
+    "jdSummary": "About Carrot : Carrot is the leading global fertility and family care platform, built on intelligent care orchestration: the right clinical guidance, at the right moment, in the context of each member’s life. More than a thousand multinational employers, health plans, and health systems trust Carrot to support millions...",
+    "linkCheckStatus": "Live via Official Feed (India OK)"
+  },
+  {
     "company": "Maven Clinic",
     "domain": "weworkremotely.com",
     "title": "Senior Engineering Manager, Infrastructure",
